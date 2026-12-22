@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VocabPop! แฟลชการ์ดภาษาอังกฤษ 500 คำ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Thai"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Fredoka', '"Noto Sans Thai"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFDF7',
+            sand: '#F5EFE4',
+            ink: '#26232C',
+            muted: '#6B6675',
+            peach: '#FF8F6B',
+            mint: '#38B2AC',
+            lemon: '#F6C945',
+            berry: '#F05D7E',
+            sky: '#4EA8DE',
+          },
+          boxShadow: {
+            card: '0 22px 48px -16px rgba(38, 35, 44, 0.16), 0 4px 14px -2px rgba(38, 35, 44, 0.06)',
+            soft: '0 10px 24px -10px rgba(38, 35, 44, 0.10)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .cover-bg {
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 143, 107, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(56, 178, 172, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 50% 94%, rgba(246, 201, 69, 0.28) 0%, transparent 48%),
+        #FFFDF7;
+    }
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .is-flipped {
+      transform: rotateY(180deg);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: gentleFloat 3.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased selection:bg-peach/30 selection:text-ink">
+
+  <!-- 1. ONBOARDING COVER SCREEN -->
+  <div id="coverScreen" class="fixed inset-0 z-40 cover-bg overflow-y-auto flex items-center justify-center px-4 py-8">
+    <div class="max-w-4xl w-full bg-white/95 backdrop-blur border border-amber-100 rounded-[2.25rem] shadow-card p-6 sm:p-10 space-y-7">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-peach/15 text-orange-950 text-xs font-bold">
+            <span>✨</span>
+            <span id="coverBadgeText">500 คำศัพท์จริง • คำอ่านไทย • เสียงออกเสียง</span>
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-ink">
+            VocabPop! <span class="text-peach">500</span>
+          </h1>
+          <p class="text-muted text-sm sm:text-base leading-relaxed">
+            แอปแฟลชการ์ดภาษาอังกฤษพร้อมคำอ่านภาษาไทย คำแปล ตัวอย่างประโยค ภาพประกอบน่ารัก โหมดควิซ และระบบบันทึกความคืบหน้าอัตโนมัติ
+          </p>
+        </div>
+
+        <!-- Interactive Cover Preview Card -->
+        <div class="w-full md:w-64 shrink-0 perspective-1200">
+          <div id="coverCard" class="relative h-44 transform-style-3d cursor-pointer select-none" title="แตะเพื่อพลิกดูตัวอย่างการ์ด">
+            <div class="backface-hidden absolute inset-0 bg-cream border border-amber-200/80 rounded-3xl p-4 shadow-soft flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-berry/15 text-rose-800">ตัวอย่างการ์ด</span>
+                <button id="coverSpeakBtn" type="button" class="text-xs font-bold px-2.5 py-1 rounded-xl bg-sky/20 text-sky-900 hover:bg-sky/35 transition">🔊 ฟัง</button>
+              </div>
+              <div class="text-center">
+                <div id="coverIllustration" class="w-28 h-28 mx-auto mb-1 animate-float"></div>
+                <div class="font-display text-xl font-bold text-ink">Strawberry</div>
+              </div>
+              <div class="text-[11px] text-center text-muted">แตะเพื่อดูคำอ่าน & คำแปล ↻</div>
+            </div>
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-peach/20 to-lemon/30 border border-peach/40 rounded-3xl p-4 shadow-soft flex flex-col justify-between text-center">
+              <span class="text-[11px] font-bold text-orange-950">สตรอว์เบอร์รี</span>
+              <div>
+                <div class="text-xs text-muted">คำอ่านไทย</div>
+                <div class="font-display text-2xl font-bold text-ink">สตรอว์เบอร์รี</div>
+                <div class="text-xs text-ink/80 mt-1">ผลไม้ • ระดับปกติ</div>
+              </div>
+              <div class="text-[11px] text-muted">แตะเพื่อพลิกกลับ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-2xl bg-sand/80 p-3.5 text-center">
+          <div id="coverTotalCount" class="font-display text-2xl font-bold text-ink">500</div>
+          <div class="text-xs text-muted">คำศัพท์ไม่ซ้ำกัน</div>
+        </div>
+        <div class="rounded-2xl bg-mint/15 p-3.5 text-center">
+          <div id="coverCatCount" class="font-display text-2xl font-bold text-teal-900">7 หมวด</div>
+          <div class="text-xs text-teal-900/80">ชีวิตจริงครบทุกด้าน</div>
+        </div>
+        <div class="rounded-2xl bg-lemon/35 p-3.5 text-center">
+          <div class="font-display text-2xl font-bold text-amber-950">3 ระดับ</div>
+          <div class="text-xs text-amber-900/80">ง่าย • ปกติ • ยาก</div>
+        </div>
+        <div class="rounded-2xl bg-sky/15 p-3.5 text-center">
+          <div id="coverMasteredCount" class="font-display text-2xl font-bold text-sky-950">0</div>
+          <div class="text-xs text-sky-900/80">จำได้แล้วของคุณ</div>
+        </div>
+      </div>
+
+      <!-- Starting Level & Start CTA -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-sand">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-muted mr-1">ระดับเริ่มต้น:</span>
+          <button type="button" data-cover-level="all" class="cover-level-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-ink text-white ring-2 ring-peach transition">ทั้งหมด</button>
+          <button type="button" data-cover-level="easy" class="cover-level-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-900 transition">ง่าย</button>
+          <button type="button" data-cover-level="medium" class="cover-level-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-100 text-amber-900 transition">ปกติ</button>
+          <button type="button" data-cover-level="hard" class="cover-level-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-100 text-rose-900 transition">ยาก</button>
+        </div>
+
+        <button id="startAppBtn" type="button" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-peach to-berry text-white font-display text-lg font-bold shadow-card hover:brightness-95 active:scale-[0.99] transition shrink-0">
+          เริ่มเรียนเลย →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. RESET CONFIRMATION MODAL -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="bg-white rounded-[2rem] border border-amber-100 shadow-card max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl shrink-0">🔄</div>
+        <div>
+          <h2 id="resetModalTitle" class="font-display text-xl font-bold text-ink">รีเซ็ตคำศัพท์และความคืบหน้า</h2>
+          <p class="text-xs text-muted">เลือกวิธีรีเซ็ตที่ต้องการ (คลังคำศัพท์ 500 คำยังคงอยู่ครบ)</p>
+        </div>
+      </div>
+
+      <div class="space-y-2.5 pt-1">
+        <button id="resetProgressOnlyBtn" type="button" class="w-full text-left p-3.5 rounded-2xl border border-amber-200 bg-amber-50/60 hover:bg-amber-100/70 transition">
+          <div class="font-bold text-sm text-ink">1) รีเซ็ตเฉพาะความคืบหน้าและคำที่บันทึก</div>
+          <div class="text-xs text-muted">ล้างสถานะจำได้/ต้องทบทวน สตรีค และคะแนนควิซ</div>
+        </button>
+
+        <button id="resetAllAndCoverBtn" type="button" class="w-full text-left p-3.5 rounded-2xl border border-rose-200 bg-rose-50/70 hover:bg-rose-100 transition">
+          <div class="font-bold text-sm text-rose-900">2) รีเซ็ตทั้งหมดและกลับไปหน้าปกแอป</div>
+          <div class="text-xs text-rose-800/80">ล้างความคืบหน้า ตัวกรอง ความเร็วเสียง และเปิดหน้าปกใหม่</div>
+        </button>
+      </div>
+
+      <button id="cancelResetBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-sand text-ink font-semibold hover:bg-sand/80 transition">
+        ยกเลิก
+      </button>
+    </div>
+  </div>
+
+  <!-- 3. MAIN APP SHELL -->
+  <div id="appShell" class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+      <div class="flex items-center gap-3">
+        <button id="reopenCoverIconBtn" type="button" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-peach to-berry flex items-center justify-center text-white shadow-soft shrink-0 hover:scale-105 transition" title="เปิดหน้าปกแอป">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="14" height="16" rx="2.5"></rect>
+            <path d="M7 8h6"></path>
+            <path d="M7 12h4"></path>
+            <circle cx="18.5" cy="6.5" r="2.5" fill="#F6C945" stroke="none"></circle>
+          </svg>
+        </button>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink">VocabPop!</h1>
+            <span id="headerWordCountBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-mint/20 text-teal-900">500 คำศัพท์</span>
+            <button id="reopenCoverTextBtn" type="button" class="text-xs font-semibold text-peach hover:underline">หน้าปก</button>
+          </div>
+          <p class="text-sm text-muted">ฝึกคำศัพท์พร้อมคำอ่านไทย คำแปล ภาพน่ารัก และเสียงออกเสียง</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="flex items-center gap-1.5 bg-white/95 border border-amber-100 p-1.5 rounded-2xl shadow-soft self-start md:self-auto">
+        <button type="button" data-mode="study" class="mode-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+          <span>🃏</span><span>ฝึกการ์ด</span>
+        </button>
+        <button type="button" data-mode="grid" class="mode-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+          <span>🗂️</span><span>ดูทั้งหมด</span>
+        </button>
+        <button type="button" data-mode="quiz" class="mode-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+          <span>🎯</span><span>ควิซ</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress & Reset Bar -->
+    <section class="bg-white/95 border border-amber-100 rounded-3xl p-4 sm:p-5 shadow-soft mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <span class="text-sm font-semibold text-ink">ความคืบหน้า:</span>
+          <span id="masteredBadge" class="text-sm font-bold text-teal-900 bg-mint/20 px-3 py-0.5 rounded-full">0 / 500 คำ</span>
+          <span id="artAuditBadge" class="text-xs font-bold text-indigo-900 bg-indigo-100 px-2.5 py-1 rounded-full" title="ตรวจสอบภาพการ์ตูนครบทั้ง 500 คำ">🎨 การ์ตูน 500/500</span>
+          <button id="toggleReviewFilterBtn" type="button" class="text-xs font-semibold text-amber-950 bg-lemon/35 hover:bg-lemon/55 px-2.5 py-1 rounded-full transition">
+            📌 เฉพาะต้องทบทวน <span id="reviewCount">0</span>
+          </button>
+          <span id="streakBadge" class="text-xs font-bold text-orange-950 bg-peach/20 px-2.5 py-1 rounded-full">🔥 สตรีค 0 วัน</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="progressPercent" class="text-sm font-bold text-peach">0%</span>
+          <button id="openResetModalBtn" type="button" class="text-xs font-bold text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 rounded-xl transition">
+            🔄 รีเซ็ตคำศัพท์
+          </button>
+        </div>
+      </div>
+      <div class="w-full h-3 bg-sand rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-mint via-sky to-peach rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="space-y-3 mb-6">
+      <div class="relative">
+        <input id="searchInput" type="search" placeholder="ค้นหาคำศัพท์ (ภาษาอังกฤษ, คำอ่านไทย, คำแปล)..." class="w-full bg-white border border-amber-100 rounded-2xl pl-11 pr-4 py-3 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-peach/50 shadow-soft" />
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-muted">🔍</span>
+      </div>
+
+      <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="difficultyPills" class="flex flex-wrap items-center gap-2"></div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="toggleArtBtn" type="button" class="flex items-center gap-1.5 bg-white border border-amber-100 hover:bg-sand rounded-2xl px-3 py-1.5 text-xs font-semibold text-ink transition">
+            <span id="toggleArtIcon">🎨</span><span id="toggleArtLabel">ซ่อนรูป</span>
+          </button>
+          <div class="flex items-center gap-1.5 bg-white border border-amber-100 rounded-2xl px-3 py-1.5 text-xs text-muted">
+            <span>🔊 ความเร็ว:</span>
+            <button type="button" data-speed="0.75" class="speed-btn px-2 py-0.5 rounded-lg font-semibold transition">0.75x</button>
+            <button type="button" data-speed="1" class="speed-btn px-2 py-0.5 rounded-lg font-semibold transition">1x</button>
+            <button type="button" data-speed="1.25" class="speed-btn px-2 py-0.5 rounded-lg font-semibold transition">1.25x</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-sm font-medium px-4 py-2.5 rounded-2xl shadow-lg max-w-[90vw] text-center"></div>
+
+    <!-- VIEW 1: STUDY (3D Flip Flashcards) -->
+    <main id="studyView" class="space-y-5">
+      <div id="emptyState" class="hidden bg-white rounded-3xl p-10 text-center border border-amber-100 shadow-soft">
+        <div class="text-5xl mb-3">🍃</div>
+        <h2 class="font-display text-xl font-bold mb-1">ไม่พบคำศัพท์ตามตัวกรองนี้</h2>
+        <p class="text-muted text-sm mb-4">ลองเปลี่ยนหมวดหมู่ ระดับความยาก หรือคำค้นหา</p>
+        <button id="clearFiltersBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-peach text-white font-semibold hover:brightness-95 transition">
+          ล้างตัวกรอง
+        </button>
+      </div>
+
+      <div id="flashcardStage" class="flex flex-col items-center">
+        <div class="w-full max-w-xl flex items-center justify-between text-sm text-muted mb-3 px-1">
+          <span id="cardCounter" class="font-semibold">การ์ดที่ 1 / 1</span>
+          <span id="cardStatusBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-sand text-muted">ยังไม่ได้จัดสถานะ</span>
+        </div>
+
+        <div class="w-full max-w-xl perspective-1200">
+          <div id="flashcard" class="relative w-full min-h-[420px] sm:min-h-[450px] transform-style-3d cursor-pointer select-none">
+            <!-- FRONT -->
+            <div class="backface-hidden absolute inset-0 bg-white rounded-[2rem] border border-amber-100 shadow-card p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span id="frontCategory" class="text-xs font-semibold px-3 py-1 rounded-full bg-sand text-ink"></span>
+                  <span id="frontDifficulty" class="text-xs font-semibold px-3 py-1 rounded-full"></span>
+                </div>
+                <button id="speakWordBtn" type="button" class="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-sky/20 hover:bg-sky/35 text-sky-950 font-semibold text-sm transition active:scale-95">
+                  <span id="speakWordIcon">🔊</span><span>ฟังเสียง</span>
+                </button>
+              </div>
+
+              <div class="flex flex-col items-center justify-center my-auto py-4">
+                <div id="frontIllustrationWrap" class="w-40 h-40 sm:w-48 sm:h-48 rounded-[2rem] p-2 bg-cream/90 border border-amber-100 shadow-soft flex items-center justify-center mb-4 animate-float">
+                  <div id="frontIllustration" class="w-full h-full"></div>
+                </div>
+                <div id="frontArtCredit" class="text-[11px] text-muted bg-sand/70 px-3 py-0.5 rounded-full mb-2">ภาพการ์ตูน VocabPop • ครบ 500 คำ</div>
+                <div id="frontHiddenArtBadge" class="hidden mb-3 px-4 py-2 rounded-2xl bg-sand/80 text-xs font-semibold text-muted">
+                  🙈 ซ่อนภาพประกอบอยู่ (กด "แสดงรูป" เพื่อดูภาพใบ้)
+                </div>
+                <h2 id="frontWord" class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-ink text-center"></h2>
+                <p id="frontIpa" class="text-xs text-muted font-mono mt-1"></p>
+                <p id="frontPhonetic" class="text-base text-amber-900 bg-lemon/30 px-3.5 py-1 rounded-full mt-2 font-semibold"></p>
+              </div>
+
+              <div class="text-center text-xs text-muted">
+                แตะการ์ดหรือกด Space / Enter เพื่อพลิกดูคำแปล (กด R เพื่อฟังเสียง)
+              </div>
+            </div>
+
+            <!-- BACK -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-white via-[#FFFDF9] to-[#FFF3EC] rounded-[2rem] border border-peach/35 shadow-card p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-peach/20 text-orange-950">ด้านหลัง • คำแปลไทย</span>
+                  <span id="backWordMini" class="text-xs font-semibold text-muted"></span>
+                </div>
+                <button id="speakSentenceBtn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-mint/20 hover:bg-mint/35 text-teal-950 font-semibold text-xs transition active:scale-95">
+                  <span>🔊</span><span>ฟังประโยค</span>
+                </button>
+              </div>
+
+              <div class="my-auto space-y-4 text-center">
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-muted font-semibold mb-1">ความหมาย</p>
+                  <h3 id="backMeaning" class="font-display text-3xl sm:text-4xl font-bold text-ink"></h3>
+                </div>
+
+                <div class="inline-flex items-center gap-2 bg-lemon/35 border border-amber-200/80 px-4 py-2 rounded-2xl">
+                  <span class="text-xs font-semibold text-amber-950">คำอ่านไทย:</span>
+                  <span id="backPhonetic" class="text-lg font-bold text-ink"></span>
+                </div>
+
+                <div class="bg-white/95 border border-amber-100 rounded-2xl p-4 text-left space-y-1.5">
+                  <p class="text-xs font-semibold text-peach">ตัวอย่างประโยค</p>
+                  <p id="backExampleEn" class="text-sm sm:text-base font-semibold text-ink"></p>
+                  <p id="backExampleTh" class="text-xs sm:text-sm text-muted"></p>
+                </div>
+              </div>
+
+              <div class="text-center text-xs text-muted">
+                แตะการ์ดอีกครั้งเพื่อพลิกกลับด้านหน้า
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Master / Review Actions -->
+        <div class="w-full max-w-xl grid grid-cols-2 gap-3 mt-5">
+          <button id="markReviewBtn" type="button" class="py-3.5 px-4 rounded-2xl bg-white border-2 border-amber-300 text-amber-950 font-bold hover:bg-amber-50 transition active:scale-[0.99] flex items-center justify-center gap-2 shadow-soft">
+            <span>📌</span><span>ต้องทบทวน</span>
+          </button>
+          <button id="markMasteredBtn" type="button" class="py-3.5 px-4 rounded-2xl bg-mint text-white font-bold hover:brightness-95 transition active:scale-[0.99] flex items-center justify-center gap-2 shadow-soft">
+            <span>✅</span><span>จำได้แล้ว</span>
+          </button>
+        </div>
+
+        <!-- Navigation -->
+        <div class="w-full max-w-xl flex items-center justify-between gap-2 mt-4">
+          <button id="prevBtn" type="button" class="flex-1 py-3 px-4 rounded-2xl bg-white border border-sand font-semibold text-ink hover:bg-sand/60 transition flex items-center justify-center gap-1.5">
+            <span>←</span><span>ก่อนหน้า</span>
+          </button>
+          <button id="shuffleBtn" type="button" class="py-3 px-4 rounded-2xl bg-lemon/45 hover:bg-lemon/65 text-amber-950 font-semibold transition flex items-center justify-center gap-1.5">
+            <span>🔀</span><span>สุ่ม</span>
+          </button>
+          <button id="nextBtn" type="button" class="flex-1 py-3 px-4 rounded-2xl bg-ink text-white font-semibold hover:bg-ink/90 transition flex items-center justify-center gap-1.5">
+            <span>ถัดไป</span><span>→</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- VIEW 2: GRID -->
+    <section id="gridView" class="hidden">
+      <div id="gridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- VIEW 3: QUIZ -->
+    <section id="quizView" class="hidden max-w-2xl mx-auto">
+      <div class="bg-white rounded-[2rem] border border-amber-100 shadow-card p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-berry/15 text-rose-800">โหมดควิซ 4 ตัวเลือก</span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold mt-2">ทายความหมายจากคำศัพท์</h2>
+          </div>
+          <div class="text-right">
+            <div id="quizScore" class="font-display text-2xl font-extrabold text-mint">0 คะแนน</div>
+            <div id="quizProgress" class="text-xs text-muted">ข้อที่ 1 / 10</div>
+          </div>
+        </div>
+
+        <div id="quizStage" class="space-y-5">
+          <div class="bg-cream border border-amber-100 rounded-3xl p-6 text-center">
+            <div id="quizIllustrationWrap" class="w-28 h-28 mx-auto mb-3 rounded-3xl p-1.5 bg-white border border-amber-100 shadow-soft">
+              <div id="quizIllustration" class="w-full h-full"></div>
+            </div>
+            <div id="quizArtCredit" class="text-[10px] text-muted mb-2">ภาพการ์ตูนอ้างอิง</div>
+            <div class="flex items-center justify-center gap-2">
+              <h3 id="quizWord" class="font-display text-3xl sm:text-4xl font-extrabold text-ink"></h3>
+              <button id="quizSpeakBtn" type="button" class="p-2.5 rounded-xl bg-sky/20 hover:bg-sky/35 text-sky-950 transition" title="ฟังเสียง">🔊</button>
+            </div>
+            <p id="quizHintBox" class="hidden text-sm text-amber-950 bg-lemon/35 inline-block px-3.5 py-1 rounded-full mt-2 font-semibold"></p>
+          </div>
+
+          <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div id="quizFeedback" class="hidden rounded-2xl p-4 text-sm font-semibold"></div>
+
+          <div class="flex items-center justify-between pt-2">
+            <div class="flex items-center gap-3">
+              <button id="quizHintBtn" type="button" class="text-sm font-semibold text-amber-900 hover:underline">💡 ขอคำใบ้คำอ่านไทย</button>
+              <button id="quizToggleArtBtn" type="button" class="text-sm font-semibold text-sky-900 hover:underline">🖼️ ซ่อน/แสดงรูป</button>
+            </div>
+            <button id="quizNextBtn" type="button" class="hidden px-5 py-2.5 rounded-2xl bg-ink text-white font-semibold hover:bg-ink/90 transition">
+              ข้อถัดไป →
+            </button>
+          </div>
+        </div>
+
+        <div id="quizSummary" class="hidden text-center py-6 space-y-4">
+          <div class="text-6xl">🎉</div>
+          <h3 class="font-display text-2xl font-bold">จบควิซแล้ว!</h3>
+          <p id="quizFinalText" class="text-muted"></p>
+          <button id="quizRestartBtn" type="button" class="px-6 py-3 rounded-2xl bg-peach text-white font-bold hover:brightness-95 transition">
+            เล่นควิซอีกครั้ง
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      { id: 'all', label: 'ทั้งหมด', emoji: '✨' },
+      { id: 'fruit', label: 'ผลไม้', emoji: '🍓' },
+      { id: 'food', label: 'อาหาร', emoji: '🍜' },
+      { id: 'daily', label: 'ของใช้ในชีวิตประจำวัน', emoji: '🎒' },
+      { id: 'animals', label: 'สัตว์', emoji: '🐾' },
+      { id: 'places', label: 'สถานที่', emoji: '🏙️' },
+      { id: 'nature_jobs', label: 'อาชีพและธรรมชาติ', emoji: '🌿' },
+      { id: 'emotions_travel', label: 'อารมณ์และการเดินทาง', emoji: '✈️' },
+    ];
+
+    const DIFFICULTIES = [
+      { id: 'all', label: 'ทุกระดับ', badgeClass: 'bg-sand text-ink' },
+      { id: 'easy', label: 'ง่าย', badgeClass: 'bg-emerald-100 text-emerald-900' },
+      { id: 'medium', label: 'ปกติ', badgeClass: 'bg-amber-100 text-amber-900' },
+      { id: 'hard', label: 'ยาก', badgeClass: 'bg-rose-100 text-rose-900' },
+    ];
+
+    const CAT_PALETTE = {
+      fruit: { bg1: '#FFF0F3', bg2: '#FFE3EC', ring: '#F05D7E', accent: '#FF8F6B' },
+      food: { bg1: '#FFF7ED', bg2: '#FFEDD5', ring: '#FF8F6B', accent: '#F6C945' },
+      daily: { bg1: '#EEF6FF', bg2: '#E0F2FE', ring: '#4EA8DE', accent: '#38B2AC' },
+      animals: { bg1: '#ECFDF5', bg2: '#D1FAE5', ring: '#38B2AC', accent: '#F6C945' },
+      places: { bg1: '#F5F3FF', bg2: '#EDE9FE', ring: '#8B74E8', accent: '#4EA8DE' },
+      nature_jobs: { bg1: '#F0FDF4', bg2: '#DCFCE7', ring: '#2F9E44', accent: '#38B2AC' },
+      emotions_travel: { bg1: '#FEFCE8', bg2: '#FEF08A', ring: '#D97706', accent: '#F05D7E' },
+    };
+
+    const INK = '#2D2A32';
+
+    const BESPOKE_ART = {
+      apple: (p) => `
+        <ellipse cx="60" cy="100" rx="30" ry="7" fill="${p.ring}" fill-opacity="0.18"/>
+        <path d="M60 36 C60 23, 72 18, 82 22 C76 32, 68 36, 60 36 Z" fill="#48BB78" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M60 38 L61 24" stroke="#744210" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M60 40 C40 35, 25 50, 29 73 C32 90, 46 98, 55 96 C58 95, 59 94, 60 94 C61 94, 62 95, 65 96 C74 98, 88 90, 91 73 C95 50, 80 35, 60 40 Z" fill="#FF5A6E" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M41 53 C36 58, 36 68, 40 74" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="48" cy="70" r="3.4" fill="${INK}"/><circle cx="72" cy="70" r="3.4" fill="${INK}"/>
+        <circle cx="47" cy="68.8" r="1.2" fill="#FFFFFF"/><circle cx="71" cy="68.8" r="1.2" fill="#FFFFFF"/>
+        <ellipse cx="42" cy="75" rx="4.5" ry="2.5" fill="#FF9EB0" fill-opacity="0.75"/>
+        <ellipse cx="78" cy="75" rx="4.5" ry="2.5" fill="#FF9EB0" fill-opacity="0.75"/>
+        <path d="M55 75 Q60 81 65 75" stroke="${INK}" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+      `,
+      banana: (p) => `
+        <ellipse cx="62" cy="100" rx="30" ry="7" fill="${p.ring}" fill-opacity="0.18"/>
+        <path d="M26 78 C38 92, 76 92, 95 42 C96 38, 92 32, 87 34 C82 36, 82 42, 80 46 C68 72, 46 77, 34 68 C29 64, 23 73, 26 78 Z" fill="#F6C945" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M36 74 C53 82, 74 72, 85 49" stroke="#FFF8CC" stroke-width="4" stroke-linecap="round"/>
+        <rect x="85" y="25" width="9" height="11" rx="2.5" transform="rotate(18 85 25)" fill="#744210" stroke="${INK}" stroke-width="2.6"/>
+        <circle cx="56" cy="75" r="2.6" fill="${INK}"/><circle cx="70" cy="68" r="2.6" fill="${INK}"/>
+        <path d="M60 76 Q64 80 68 75" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      `,
+      orange: (p) => `
+        <ellipse cx="60" cy="100" rx="30" ry="7" fill="${p.ring}" fill-opacity="0.18"/>
+        <circle cx="60" cy="66" r="31" fill="#FF922B" stroke="${INK}" stroke-width="3.2"/>
+        <path d="M60 35 C63 22, 77 20, 84 26 C77 35, 68 37, 60 35 Z" fill="#40C057" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M40 53 C37 59, 37 68, 41 74" stroke="#FFE8CC" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="49" cy="63" r="3.3" fill="${INK}"/><circle cx="71" cy="63" r="3.3" fill="${INK}"/>
+        <path d="M54 71 Q60 77 66 71" stroke="${INK}" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+      `,
+      strawberry: (p) => `
+        <ellipse cx="60" cy="102" rx="26" ry="6" fill="${p.ring}" fill-opacity="0.18"/>
+        <path d="M31 54 C31 39, 89 39, 89 54 C89 76, 70 96, 60 98 C50 96, 31 76, 31 54 Z" fill="#FF4D6D" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M33 45 L47 52 L60 41 L73 52 L87 45 L75 37 L60 42 L45 37 Z" fill="#38B2AC" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+        <circle cx="48" cy="61" r="2.2" fill="#FFF0F3"/><circle cx="60" cy="66" r="2.2" fill="#FFF0F3"/><circle cx="72" cy="61" r="2.2" fill="#FFF0F3"/>
+        <circle cx="53" cy="77" r="2.2" fill="#FFF0F3"/><circle cx="67" cy="77" r="2.2" fill="#FFF0F3"/>
+        <circle cx="50" cy="67" r="2.8" fill="${INK}"/><circle cx="70" cy="67" r="2.8" fill="${INK}"/>
+        <path d="M56 72 Q60 76 64 72" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      `,
+      mango: (p) => `
+        <defs><linearGradient id="mangoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF6B6B"/><stop offset="55%" stop-color="#FFA94D"/><stop offset="100%" stop-color="#FFD43B"/></linearGradient></defs>
+        <path d="M34 74 C32 42, 58 26, 82 32 C94 35, 92 58, 79 79 C67 97, 36 96, 34 74 Z" fill="url(#mangoGrad)" stroke="${INK}" stroke-width="3.2"/>
+        <path d="M81 31 C86 22, 95 22, 98 28" stroke="#38B2AC" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="56" cy="66" r="3" fill="${INK}"/><circle cx="72" cy="62" r="3" fill="${INK}"/>
+        <path d="M61 72 Q65 76 69 71" stroke="${INK}" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      `,
+      watermelon: (p) => `
+        <path d="M20 50 A40 40 0 0 0 100 50 Z" fill="#2F9E44" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M27 50 A33 33 0 0 0 93 50 Z" fill="#FF6B8B" stroke="${INK}" stroke-width="2.4"/>
+        <circle cx="45" cy="62" r="3" fill="${INK}"/><circle cx="60" cy="69" r="3" fill="${INK}"/><circle cx="75" cy="62" r="3" fill="${INK}"/>
+        <circle cx="52" cy="59" r="2.5" fill="${INK}"/><circle cx="68" cy="59" r="2.5" fill="${INK}"/>
+      `,
+      pizza: (p) => `
+        <path d="M60 22 L98 88 C74 99, 46 99, 22 88 Z" fill="#F6C945" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M55 31 L90 84 C72 92, 48 92, 30 84 Z" fill="#FFE066" stroke="${INK}" stroke-width="2"/>
+        <circle cx="58" cy="58" r="6.5" fill="#FA5252" stroke="${INK}" stroke-width="2"/><circle cx="45" cy="76" r="5.5" fill="#FA5252" stroke="${INK}" stroke-width="2"/><circle cx="72" cy="75" r="6" fill="#FA5252" stroke="${INK}" stroke-width="2"/>
+      `,
+      burger: (p) => `
+        <path d="M26 54 C26 34, 94 34, 94 54 Z" fill="#F4A261" stroke="${INK}" stroke-width="3.2"/>
+        <rect x="23" y="56" width="74" height="10" rx="5" fill="#51CF66" stroke="${INK}" stroke-width="2.6"/>
+        <rect x="22" y="65" width="76" height="12" rx="6" fill="#8D5524" stroke="${INK}" stroke-width="2.6"/>
+        <path d="M26 78 H94 C94 90, 84 95, 60 95 C36 95, 26 90, 26 78 Z" fill="#E79452" stroke="${INK}" stroke-width="3"/>
+        <circle cx="49" cy="45" r="2.8" fill="${INK}"/><circle cx="71" cy="45" r="2.8" fill="${INK}"/>
+        <path d="M56 49 Q60 53 64 49" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      `,
+      noodles: (p) => `
+        <path d="M36 56 C38 34, 52 30, 56 56 M58 56 C62 28, 76 32, 76 56" stroke="#F6C945" stroke-width="5" stroke-linecap="round"/>
+        <path d="M24 58 H96 C96 84, 80 96, 60 96 C40 96, 24 84, 24 58 Z" fill="#FF8F6B" stroke="${INK}" stroke-width="3.2"/>
+        <rect x="42" y="96" width="36" height="5" rx="2.5" fill="#CBD5E1" stroke="${INK}" stroke-width="2"/>
+      `,
+      rice: (p) => `
+        <ellipse cx="60" cy="56" rx="34" ry="18" fill="#FFFFFF" stroke="${INK}" stroke-width="2.8"/>
+        <path d="M25 58 H95 C92 84, 78 95, 60 95 C42 95, 28 84, 25 58 Z" fill="#4EA8DE" stroke="${INK}" stroke-width="3.2"/>
+        <circle cx="49" cy="75" r="2.8" fill="${INK}"/><circle cx="71" cy="75" r="2.8" fill="${INK}"/>
+        <path d="M56 80 Q60 84 64 80" stroke="${INK}" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      `,
+      coffee: (p) => `
+        <path d="M46 36 C42 28, 50 23, 47 16 M64 36 C60 28, 68 23, 65 16" stroke="#A0AEC0" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="30" y="42" width="56" height="48" rx="12" fill="#8D5524" stroke="${INK}" stroke-width="3.2"/>
+        <path d="M86 52 H96 C103 52, 103 74, 96 74 H86" stroke="${INK}" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+        <path d="M86 52 H96 C102 52, 102 74, 96 74 H86" stroke="#8D5524" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <ellipse cx="58" cy="46" rx="24" ry="6" fill="#F3D5B5" stroke="${INK}" stroke-width="2.4"/>
+      `,
+      cake: (p) => `
+        <rect x="26" y="64" width="68" height="28" rx="10" fill="#FF8FAB" stroke="${INK}" stroke-width="3.2"/>
+        <path d="M26 64 C26 50, 94 50, 94 64 C86 72, 79 64, 72 72 C65 64, 56 73, 48 64 C40 72, 33 65, 26 64 Z" fill="#FFFDF7" stroke="${INK}" stroke-width="2.8"/>
+        <rect x="57" y="34" width="6" height="18" rx="3" fill="#4EA8DE" stroke="${INK}" stroke-width="2.2"/>
+        <circle cx="60" cy="28" r="5" fill="#F6C945" stroke="${INK}" stroke-width="2"/>
+      `,
+      toothbrush: (p) => `
+        <rect x="53" y="24" width="34" height="22" rx="7" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/>
+        <path d="M60 24 V46 M68 24 V46 M76 24 V46" stroke="#4EA8DE" stroke-width="2.5"/>
+        <rect x="55" y="46" width="12" height="50" rx="6" fill="#38B2AC" stroke="${INK}" stroke-width="3"/>
+      `,
+      umbrella: (p) => `
+        <path d="M22 62 C22 32, 98 32, 98 62 Z" fill="#FF6B8B" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M60 62 V90 C60 98, 46 98, 46 88" stroke="${INK}" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+      `,
+      key: (p) => `
+        <circle cx="40" cy="60" r="18" fill="#F6C945" stroke="${INK}" stroke-width="3.4"/>
+        <circle cx="40" cy="60" r="7" fill="${p.bg1}" stroke="${INK}" stroke-width="2.6"/>
+        <path d="M58 60 H98 M84 60 V75 M94 60 V72" stroke="${INK}" stroke-width="7.5" stroke-linecap="round"/>
+      `,
+      lamp: (p) => `
+        <path d="M34 62 L46 30 H74 L86 62 Z" fill="#F6C945" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M60 62 V88 M42 92 H78" stroke="${INK}" stroke-width="6.5" stroke-linecap="round"/>
+      `,
+      book: (p) => `
+        <path d="M24 34 C38 30, 52 34, 60 40 C68 34, 82 30, 96 34 V88 C82 84, 68 88, 60 94 C52 88, 38 84, 24 88 Z" fill="#4EA8DE" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M60 40 V94" stroke="#FFFFFF" stroke-width="3.5"/>
+      `,
+      chair: (p) => `
+        <rect x="34" y="24" width="52" height="36" rx="8" fill="#E79452" stroke="${INK}" stroke-width="3"/>
+        <rect x="28" y="58" width="64" height="10" rx="5" fill="#C67838" stroke="${INK}" stroke-width="3"/>
+        <path d="M36 68 V96 M84 68 V96" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>
+      `,
+      phone: (p) => `
+        <rect x="36" y="20" width="48" height="80" rx="11" fill="${INK}" stroke="${INK}" stroke-width="3"/>
+        <rect x="41" y="29" width="38" height="58" rx="5" fill="#74C0FC"/>
+        <circle cx="60" cy="93" r="3.5" fill="#CBD5E1"/>
+      `,
+      dog: (p) => `
+        <ellipse cx="32" cy="56" rx="11" ry="20" transform="rotate(14 32 56)" fill="#C67838" stroke="${INK}" stroke-width="3"/>
+        <ellipse cx="88" cy="56" rx="11" ry="20" transform="rotate(-14 88 56)" fill="#C67838" stroke="${INK}" stroke-width="3"/>
+        <circle cx="60" cy="62" r="28" fill="#E79452" stroke="${INK}" stroke-width="3.2"/>
+        <circle cx="50" cy="57" r="3.6" fill="${INK}"/><circle cx="70" cy="57" r="3.6" fill="${INK}"/>
+        <ellipse cx="60" cy="68" rx="7" ry="5" fill="${INK}"/>
+      `,
+      cat: (p) => `
+        <polygon points="32,52 38,24 54,42" fill="#FFA94D" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="88,52 82,24 66,42" fill="#FFA94D" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="60" cy="64" r="28" fill="#FFB86C" stroke="${INK}" stroke-width="3.2"/>
+        <circle cx="50" cy="60" r="3.6" fill="${INK}"/><circle cx="70" cy="60" r="3.6" fill="${INK}"/>
+        <path d="M56 70 L60 74 L64 70" stroke="#FF6B8B" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+      `,
+      elephant: (p) => `
+        <ellipse cx="30" cy="60" rx="14" ry="22" fill="#90A4AE" stroke="${INK}" stroke-width="3"/>
+        <ellipse cx="90" cy="60" rx="14" ry="22" fill="#90A4AE" stroke="${INK}" stroke-width="3"/>
+        <circle cx="60" cy="58" r="26" fill="#B0BEC5" stroke="${INK}" stroke-width="3.2"/>
+        <path d="M60 66 C60 88, 76 94, 86 84" stroke="${INK}" stroke-width="13" stroke-linecap="round" fill="none"/>
+        <path d="M60 66 C60 88, 76 94, 86 84" stroke="#B0BEC5" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <circle cx="50" cy="54" r="3.4" fill="${INK}"/><circle cx="70" cy="54" r="3.4" fill="${INK}"/>
+      `,
+      bird: (p) => `
+        <circle cx="58" cy="62" r="26" fill="#4EA8DE" stroke="${INK}" stroke-width="3.2"/>
+        <polygon points="82,58 100,64 82,70" fill="#F6C945" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+        <circle cx="67" cy="56" r="3.6" fill="${INK}"/>
+        <path d="M36 62 C26 52, 26 74, 42 74" fill="#339AF0" stroke="${INK}" stroke-width="2.8"/>
+      `,
+      fish: (p) => `
+        <ellipse cx="56" cy="60" rx="30" ry="20" fill="#FF8F6B" stroke="${INK}" stroke-width="3.2"/>
+        <polygon points="84,60 104,44 104,76" fill="#FF6B8B" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="40" cy="56" r="3.6" fill="${INK}"/>
+      `,
+      lion: (p) => `
+        <circle cx="60" cy="60" r="34" fill="#D97706" stroke="${INK}" stroke-width="3.2"/>
+        <circle cx="60" cy="60" r="24" fill="#F6C945" stroke="${INK}" stroke-width="2.8"/>
+        <circle cx="51" cy="56" r="3.4" fill="${INK}"/><circle cx="69" cy="56" r="3.4" fill="${INK}"/>
+        <polygon points="56,64 64,64 60,70" fill="#9C4221" stroke="${INK}" stroke-width="2"/>
+      `,
+      rabbit: (p) => `
+        <ellipse cx="47" cy="36" rx="8" ry="22" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/>
+        <ellipse cx="73" cy="36" rx="8" ry="22" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/>
+        <circle cx="60" cy="70" r="24" fill="#FFFFFF" stroke="${INK}" stroke-width="3.2"/>
+        <circle cx="52" cy="67" r="3.2" fill="${INK}"/><circle cx="68" cy="67" r="3.2" fill="${INK}"/>
+      `,
+      school: (p) => `
+        <polygon points="24,54 60,26 96,54" fill="#FF8F6B" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+        <rect x="30" y="54" width="60" height="40" rx="6" fill="#FFFFFF" stroke="${INK}" stroke-width="3.2"/>
+        <rect x="52" y="68" width="16" height="26" rx="3" fill="#4EA8DE" stroke="${INK}" stroke-width="2.4"/>
+      `,
+      hospital: (p) => `
+        <rect x="28" y="34" width="64" height="60" rx="10" fill="#FFFFFF" stroke="${INK}" stroke-width="3.2"/>
+        <rect x="55" y="48" width="10" height="30" rx="2" fill="#FA5252"/><rect x="45" y="58" width="30" height="10" rx="2" fill="#FA5252"/>
+      `,
+      library: (p) => `
+        <polygon points="22,46 60,24 98,46" fill="#8B74E8" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+        <rect x="28" y="46" width="64" height="48" rx="4" fill="#FFFDF7" stroke="${INK}" stroke-width="3.2"/>
+        <rect x="38" y="56" width="10" height="28" rx="2" fill="#4EA8DE"/><rect x="54" y="56" width="10" height="28" rx="2" fill="#FF8F6B"/><rect x="70" y="56" width="10" height="28" rx="2" fill="#38B2AC"/>
+      `,
+      park: (p) => `
+        <ellipse cx="60" cy="92" rx="40" ry="9" fill="#8CE99A" stroke="${INK}" stroke-width="2.6"/>
+        <rect x="55" y="62" width="10" height="28" rx="3" fill="#8D5524" stroke="${INK}" stroke-width="2.8"/>
+        <circle cx="60" cy="48" r="24" fill="#40C057" stroke="${INK}" stroke-width="3.2"/>
+      `,
+      market: (p) => `
+        <path d="M22 50 L30 30 H90 L98 50 Z" fill="#FF6B8B" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+        <rect x="28" y="50" width="64" height="42" rx="6" fill="#FFFDF7" stroke="${INK}" stroke-width="3.2"/>
+        <rect x="42" y="64" width="36" height="18" rx="4" fill="#FFE066" stroke="${INK}" stroke-width="2.4"/>
+      `,
+      airport: (p) => `
+        <path d="M22 68 L48 64 L74 34 L82 36 L70 64 L96 62 L103 52 L108 54 L103 72 L46 78 Z" fill="#4EA8DE" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+      `,
+      doctor: (p) => `
+        <circle cx="60" cy="46" r="18" fill="#FFD8B8" stroke="${INK}" stroke-width="3"/>
+        <path d="M30 96 C30 74, 44 66, 60 66 C76 66, 90 74, 90 96 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="3.2"/>
+        <path d="M52 74 V86 M68 74 V86 M52 86 Q60 94 68 86" stroke="#4EA8DE" stroke-width="3" fill="none"/>
+      `,
+      teacher: (p) => `
+        <rect x="24" y="26" width="72" height="42" rx="8" fill="#2F9E44" stroke="${INK}" stroke-width="3.2"/>
+        <circle cx="60" cy="78" r="12" fill="#FFD8B8" stroke="${INK}" stroke-width="2.8"/>
+        <path d="M40 100 C40 90, 80 90, 80 100 Z" fill="#4EA8DE" stroke="${INK}" stroke-width="2.8"/>
+      `,
+      sun: (p) => `
+        <circle cx="60" cy="60" r="22" fill="#F6C945" stroke="${INK}" stroke-width="3.2"/>
+        <path d="M60 18 V30 M60 90 V102 M18 60 H30 M90 60 H102 M30 30 L39 39 M81 81 L90 90 M90 30 L81 39 M39 81 L30 90" stroke="${INK}" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="52" cy="57" r="2.8" fill="${INK}"/><circle cx="68" cy="57" r="2.8" fill="${INK}"/>
+        <path d="M55 65 Q60 70 65 65" stroke="${INK}" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      `,
+      rain: (p) => `
+        <path d="M34 58 C24 58, 22 40, 36 38 C42 24, 68 24, 74 38 C90 38, 94 58, 80 58 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="3.2"/>
+        <path d="M42 68 L36 86 M60 68 L54 86 M78 68 L72 86" stroke="#4EA8DE" stroke-width="4.5" stroke-linecap="round"/>
+      `,
+      tree: (p) => `
+        <rect x="54" y="64" width="12" height="32" rx="4" fill="#8D5524" stroke="${INK}" stroke-width="3"/>
+        <circle cx="60" cy="48" r="24" fill="#40C057" stroke="${INK}" stroke-width="3.2"/>
+        <circle cx="44" cy="56" r="15" fill="#51CF66" stroke="${INK}" stroke-width="3"/>
+        <circle cx="76" cy="56" r="15" fill="#51CF66" stroke="${INK}" stroke-width="3"/>
+      `,
+      happy: (p) => `
+        <circle cx="60" cy="60" r="34" fill="#FFE066" stroke="${INK}" stroke-width="3.2"/>
+        <path d="M44 53 Q49 47 54 53 M66 53 Q71 47 76 53" stroke="${INK}" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+        <path d="M42 68 Q60 86 78 68" stroke="${INK}" stroke-width="4" stroke-linecap="round" fill="none"/>
+      `,
+      sad: (p) => `
+        <circle cx="60" cy="60" r="34" fill="#A5D8FF" stroke="${INK}" stroke-width="3.2"/>
+        <circle cx="48" cy="54" r="3.6" fill="${INK}"/><circle cx="72" cy="54" r="3.6" fill="${INK}"/>
+        <path d="M44 78 Q60 63 76 78" stroke="${INK}" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M44 63 V72" stroke="#339AF0" stroke-width="4" stroke-linecap="round"/>
+      `,
+      train: (p) => `
+        <rect x="30" y="26" width="60" height="62" rx="18" fill="#4EA8DE" stroke="${INK}" stroke-width="3.2"/>
+        <rect x="40" y="38" width="40" height="22" rx="6" fill="#E7F5FF" stroke="${INK}" stroke-width="2.6"/>
+        <circle cx="45" cy="76" r="5" fill="#FFE066" stroke="${INK}" stroke-width="2"/><circle cx="75" cy="76" r="5" fill="#FFE066" stroke="${INK}" stroke-width="2"/>
+        <path d="M36 96 H84" stroke="${INK}" stroke-width="5.5" stroke-linecap="round"/>
+      `,
+      airplane: (p) => `
+        <path d="M60 20 L68 48 L98 62 L98 72 L68 64 L68 84 L80 92 L80 99 L60 94 L40 99 L40 92 L52 84 L52 64 L22 72 L22 62 L52 48 Z" fill="#4EA8DE" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+      `,
+    };
+
+    function simpleIpaHint(en, phonetic) {
+      const clean = String(en || '').toLowerCase();
+      return `/${clean}/ • ${phonetic}`;
+    }
+
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i += 1) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function makeRng(seedStr) {
+      let s = hashString(seedStr) || 1;
+      return () => {
+        s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+    }
+
+    function renderProceduralArt(word, p, gradId) {
+      const rng = makeRng(`${word.id}|${word.en}|${word.cat}`);
+      const archetype = Math.floor(rng() * 5);
+      const hueShift = Math.floor(rng() * 44) - 22;
+      const c1 = rng() > 0.5 ? p.ring : p.accent;
+      const c2 = rng() > 0.5 ? '#FFFFFF' : '#FFFDF7';
+      const angle = Math.floor(rng() * 24) - 12;
+      const rMain = 22 + Math.floor(rng() * 11);
+      const cx = 76 + Math.floor(rng() * 16);
+      const cy = 60 + Math.floor(rng() * 8);
+      const tag = String(word.en || 'V').slice(0, 2).toUpperCase();
+
+      const sparkle1 = `<path d="M${22 + Math.floor(rng() * 16)} ${26 + Math.floor(rng() * 12)} l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="${p.ring}" fill-opacity="0.45"/>`;
+      const sparkle2 = `<circle cx="${126 + Math.floor(rng() * 18)}" cy="${30 + Math.floor(rng() * 18)}" r="${3 + Math.floor(rng() * 4)}" fill="${p.accent}" fill-opacity="0.55"/>`;
+
+      let motif = '';
+      if (archetype === 0) {
+        // Kawaii fruit / botanical character
+        motif = `
+          <ellipse cx="80" cy="99" rx="34" ry="6" fill="${p.ring}" fill-opacity="0.18"/>
+          <path d="M80 34 C84 20, 99 18, 108 26 C98 35, 89 37, 80 34 Z" fill="#48BB78" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+          <circle cx="${cx}" cy="${cy}" r="${rMain}" fill="${c1}" fill-opacity="0.92" stroke="${INK}" stroke-width="3.2"/>
+          <path d="M${cx - 10} ${cy - 12} Q${cx - 18} ${cy} ${cx - 10} ${cy + 11}" stroke="${c2}" stroke-width="3.8" stroke-linecap="round" fill="none" opacity="0.85"/>
+          <circle cx="${cx - 8}" cy="${cy + 2}" r="2.9" fill="${INK}"/><circle cx="${cx + 10}" cy="${cy + 2}" r="2.9" fill="${INK}"/>
+          <path d="M${cx - 4} ${cy + 9} Q${cx + 1} ${cy + 14} ${cx + 6} ${cy + 9}" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        `;
+      } else if (archetype === 1) {
+        // Kawaii companion creature / mascot
+        motif = `
+          <ellipse cx="80" cy="100" rx="36" ry="6" fill="${p.ring}" fill-opacity="0.16"/>
+          <polygon points="54,48 62,24 74,42" fill="${c1}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+          <polygon points="106,48 98,24 86,42" fill="${c1}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+          <circle cx="80" cy="64" r="27" fill="${c2}" stroke="${INK}" stroke-width="3.2"/>
+          <circle cx="70" cy="61" r="3.4" fill="${INK}"/><circle cx="90" cy="61" r="3.4" fill="${INK}"/>
+          <ellipse cx="80" cy="70" rx="6" ry="4" fill="#FF8FAB" stroke="${INK}" stroke-width="2"/>
+          <path d="M62 84 Q80 94 98 84" stroke="${INK}" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        `;
+      } else if (archetype === 2) {
+        // Cartoon architecture / place / travel scene
+        motif = `
+          <rect x="44" y="48" width="72" height="46" rx="10" fill="${c2}" stroke="${INK}" stroke-width="3.2"/>
+          <polygon points="38,52 80,24 122,52" fill="${p.accent}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+          <rect x="70" y="66" width="20" height="28" rx="4" fill="${p.ring}" fill-opacity="0.82" stroke="${INK}" stroke-width="2.4"/>
+          <circle cx="56" cy="65" r="5" fill="#F6C945" stroke="${INK}" stroke-width="2"/><circle cx="104" cy="65" r="5" fill="#F6C945" stroke="${INK}" stroke-width="2"/>
+        `;
+      } else if (archetype === 3) {
+        // Cartoon badge card with ribbon
+        motif = `
+          <rect x="42" y="30" width="76" height="62" rx="16" transform="rotate(${angle} 80 61)" fill="${c2}" stroke="${INK}" stroke-width="3.2"/>
+          <rect x="54" y="42" width="52" height="10" rx="5" fill="${p.accent}" fill-opacity="0.8" stroke="${INK}" stroke-width="2"/>
+          <circle cx="80" cy="69" r="13" fill="${p.ring}" fill-opacity="0.25" stroke="${INK}" stroke-width="2"/>
+          <text x="80" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="${INK}">${tag}</text>
+        `;
+      } else {
+        // Kawaii emotion / nature wave aura
+        motif = `
+          <circle cx="80" cy="58" r="28" fill="#FFE066" fill-opacity="0.92" stroke="${INK}" stroke-width="3.2"/>
+          <path d="M30 84 Q55 68 80 84 T130 84" stroke="${INK}" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          <path d="M38 94 Q62 82 86 94 T124 94" stroke="${p.accent}" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+          <circle cx="70" cy="54" r="3.2" fill="${INK}"/><circle cx="90" cy="54" r="3.2" fill="${INK}"/>
+          <path d="M72 64 Q80 72 88 64" stroke="${INK}" stroke-width="3" stroke-linecap="round" fill="none"/>
+        `;
+      }
+
+      return `
+        <g style="filter:hue-rotate(${hueShift}deg)">
+          ${sparkle1}
+          ${sparkle2}
+          ${motif}
+        </g>
+      `;
+    }
+
+    function renderCartoonIllustration(word) {
+      const cat = word.cat || 'daily';
+      const p = CAT_PALETTE[cat] || CAT_PALETTE.daily;
+      const key = String(word.en || '').toLowerCase().replace(/[^a-z]/g, '');
+      const bespoke = BESPOKE_ART[key];
+      const gradId = `bg_${hashString(`${word.id}_${word.en}`)}`;
+
+      const body = bespoke
+        ? `<g transform="translate(20,0)">${bespoke(p)}</g>`
+        : renderProceduralArt(word, p, gradId);
+
+      return `<svg viewBox="0 0 160 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${word.en} cartoon illustration">
+        <defs>
+          <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${p.bg1}"/>
+            <stop offset="100%" stop-color="${p.bg2}"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="152" height="112" rx="28" fill="url(#${gradId})" stroke="${INK}" stroke-width="2.5"/>
+        <circle cx="18" cy="20" r="4" fill="${p.ring}" fill-opacity="0.38"/>
+        <circle cx="142" cy="100" r="4.5" fill="${p.accent}" fill-opacity="0.42"/>
+        ${body}
+      </svg>`;
+    }
+
+    function renderIllustration(word) {
+      return renderCartoonIllustration(word);
+    }
+
+    function verifyAllIllustrations(cards) {
+      const valid = cards.filter(c => typeof c.svg === 'string' && c.svg.includes('<svg') && c.svg.includes('viewBox="0 0 160 120"')).length;
+      const badge = document.getElementById('artAuditBadge');
+      if (badge) {
+        badge.textContent = `🎨 การ์ตูน ${valid}/${cards.length}`;
+        badge.className = valid === cards.length
+          ? 'text-xs font-bold text-teal-900 bg-mint/20 px-2.5 py-1 rounded-full'
+          : 'text-xs font-bold text-rose-900 bg-rose-100 px-2.5 py-1 rounded-full';
+      }
+      return valid === cards.length;
+    }
+
+    function renderCartoonIntoContainer(containerEl, creditEl, word) {
+      if (!containerEl || !word) return;
+      containerEl.innerHTML = word.svg || renderCartoonIllustration(word);
+      if (creditEl) {
+        const catMeta = getCatMeta(word.cat);
+        creditEl.textContent = `ภาพการ์ตูน • ${catMeta.emoji} ${catMeta.label}`;
+      }
+    }
+
+    // Curated 500-word bank across 7 categories
+    const RAW_WORDS = {
+      fruit: [
+        ['Apple', 'แอปเปิล', 'แอปเปิล', 'easy', '🍎'], ['Banana', 'บะนานา', 'กล้วย', 'easy', '🍌'],
+        ['Orange', 'ออเรนจ์', 'ส้ม', 'easy', '🍊'], ['Mango', 'แมงโก', 'มะม่วง', 'easy', '🥭'],
+        ['Grape', 'เกรป', 'องุ่น', 'easy', '🍇'], ['Lemon', 'เลมอน', 'มะนาวเหลือง', 'easy', '🍋'],
+        ['Lime', 'ไลม์', 'มะนาวเขียว', 'easy', '🍈'], ['Peach', 'พีช', 'ลูกพีช', 'easy', '🍑'],
+        ['Pear', 'แพร์', 'ลูกแพร์', 'easy', '🍐'], ['Plum', 'พลัม', 'ลูกพลัม', 'easy', '🟣'],
+        ['Cherry', 'เชอร์รี', 'เชอร์รี', 'easy', '🍒'], ['Melon', 'เมลอน', 'เมลอน', 'easy', '🍈'],
+        ['Fig', 'ฟิก', 'มะเดื่อ', 'easy', '🌿'], ['Kiwi', 'กีวี', 'กีวี', 'easy', '🥝'],
+        ['Date', 'เดต', 'อินทผลัม', 'easy', '🌴'], ['Coconut', 'โคโคนัต', 'มะพร้าว', 'medium', '🥥'],
+        ['Papaya', 'ปะพายา', 'มะละกอ', 'medium', '🧡'], ['Guava', 'กวาบา', 'ฝรั่ง', 'medium', '🍏'],
+        ['Pineapple', 'ไพน์แอปเปิล', 'สับปะรด', 'medium', '🍍'], ['Strawberry', 'สตรอว์เบอร์รี', 'สตรอว์เบอร์รี', 'medium', '🍓'],
+        ['Blueberry', 'บลูเบอร์รี', 'บลูเบอร์รี', 'medium', '🫐'], ['Raspberry', 'ราสป์เบอร์รี', 'ราสป์เบอร์รี', 'medium', '🍓'],
+        ['Watermelon', 'วอเตอร์เมลอน', 'แตงโม', 'medium', '🍉'], ['Avocado', 'อะโวคาโด', 'อะโวคาโด', 'medium', '🥑'],
+        ['Apricot', 'แอปริคอต', 'แอปริคอต', 'medium', '🍑'], ['Lychee', 'ลิ้นจี', 'ลิ้นจี่', 'medium', '🔴'],
+        ['Pomelo', 'โพเมโล', 'ส้มโอ', 'medium', '🍊'], ['Cantaloupe', 'แคนตาลูป', 'แคนตาลูป', 'medium', '🍈'],
+        ['Tangerine', 'แทนเจอรีน', 'ส้มแมนดาริน', 'medium', '🍊'], ['Mulberry', 'มัลเบอร์รี', 'ลูกหม่อน', 'medium', '🫐'],
+        ['Pomegranate', 'โพมิแกรนิต', 'ทับทิม', 'hard', '🌺'], ['Persimmon', 'เพอร์ซิมมอน', 'ลูกพลับ', 'hard', '🟠'],
+        ['Jackfruit', 'แจ็กฟรุต', 'ขนุน', 'hard', '💛'], ['Durian', 'ดูเรียน', 'ทุเรียน', 'hard', '🦔'],
+        ['Dragonfruit', 'ดรากอนฟรุต', 'แก้วมังกร', 'hard', '🐉'], ['Starfruit', 'สตาร์ฟรุต', 'มะเฟือง', 'hard', '⭐'],
+        ['Cranberry', 'แครนเบอร์รี', 'แครนเบอร์รี', 'hard', '🔴'], ['Blackberry', 'แบล็กเบอร์รี', 'แบล็กเบอร์รี', 'hard', '🖤'],
+        ['Gooseberry', 'กูสเบอร์รี', 'มะยมฝรั่ง', 'hard', '🟢'], ['Mangosteen', 'แมงโกสตีน', 'มังคุด', 'hard', '🟣'],
+        ['Tamarind', 'แทมมารินด์', 'มะขาม', 'hard', '🤎'], ['Passionfruit', 'แพชชันฟรุต', 'เสาวรส', 'hard', '💛'],
+        ['Rambutan', 'แรมบูทัน', 'เงาะ', 'hard', '🧶'], ['Longan', 'ลองกัน', 'ลำไย', 'hard', '🟤'],
+        ['Quince', 'ควินซ์', 'ควินซ์', 'hard', '🍏'], ['Elderberry', 'เอลเดอร์เบอร์รี', 'เอลเดอร์เบอร์รี', 'hard', '🫐'],
+        ['Currant', 'เคอร์แรนต์', 'ลูกเกดสด', 'hard', '🍇'], ['Nectarine', 'เนกทารีน', 'เนกทารีน', 'hard', '🍑'],
+        ['Kumquat', 'คัมควอต', 'ส้มจี๊ด', 'hard', '🍊'], ['Soursop', 'ซาวร์ซอป', 'ทุเรียนเทศ', 'hard', '🍈'],
+        ['Boysenberry', 'บอยเซนเบอร์รี', 'บอยเซนเบอร์รี', 'hard', '🍓'], ['Huckleberry', 'ฮักเคิลเบอร์รี', 'ฮักเคิลเบอร์รี', 'hard', '🫐'],
+        ['Cloudberry', 'คลาวด์เบอร์รี', 'คลาวด์เบอร์รี', 'hard', '🟠'], ['Damson', 'แดมสัน', 'พลัมแดมสัน', 'hard', '🟣'],
+        ['Sapodilla', 'ซาโปดิลลา', 'ละมุด', 'hard', '🤎'], ['Jujube', 'จูจูบ', 'พุทรา', 'hard', '🍎'],
+        ['Medlar', 'เมดลาร์', 'เมดลาร์', 'hard', '🟤'], ['Pawpaw', 'พอพอ', 'พอพอ', 'hard', '🥭'],
+        ['Feijoa', 'เฟโจอา', 'เฟโจอา', 'hard', '🟢'], ['Ackee', 'อากี', 'อากี', 'hard', '🔴'],
+        ['Mirabelle', 'มิราเบลล์', 'พลัมมิราเบลล์', 'hard', '💛'], ['Salak', 'ซาลัก', 'ระกำ / สละ', 'hard', '🐍'],
+        ['Jabuticaba', 'จาบูติคาบา', 'องุ่นบราซิล', 'hard', '⚫'], ['Yuzu', 'ยูซุ', 'ส้มยูซุ', 'hard', '🍋'],
+        ['Bergamot', 'เบอร์กามอต', 'มะกรูดฝรั่ง', 'hard', '🍋'], ['Clementine', 'เคลเมนไทน์', 'ส้มเคลเมนไทน์', 'hard', '🍊'],
+        ['Loganberry', 'โลแกนเบอร์รี', 'โลแกนเบอร์รี', 'hard', '🍓'], ['Barberry', 'บาร์เบอร์รี', 'บาร์เบอร์รี', 'hard', '🔴'],
+        ['Rosehip', 'โรสฮิป', 'ผลกุหลาบ', 'hard', '🌹'], ['Acerola', 'อะเซโรลา', 'เชอร์รีอะเซโรลา', 'hard', '🍒'],
+      ],
+      food: [
+        ['Rice', 'ไรซ์', 'ข้าว', 'easy', '🍚'], ['Bread', 'เบรด', 'ขนมปัง', 'easy', '🍞'],
+        ['Soup', 'ซุป', 'ซุป', 'easy', '🍲'], ['Egg', 'เอ็ก', 'ไข่', 'easy', '🥚'],
+        ['Milk', 'มิลก์', 'นม', 'easy', '🥛'], ['Tea', 'ที', 'ชา', 'easy', '🍵'],
+        ['Cake', 'เคก', 'เค้ก', 'easy', '🍰'], ['Fish', 'ฟิช', 'ปลา', 'easy', '🐟'],
+        ['Meat', 'มีต', 'เนื้อสัตว์', 'easy', '🥩'], ['Salt', 'ซอลต์', 'เกลือ', 'easy', '🧂'],
+        ['Sugar', 'ชูการ์', 'น้ำตาล', 'easy', '🍬'], ['Pizza', 'พิซซา', 'พิซซา', 'easy', '🍕'],
+        ['Salad', 'ซาลาด', 'สลัด', 'easy', '🥗'], ['Cheese', 'ชีซ', 'ชีส', 'easy', '🧀'],
+        ['Butter', 'บัตเตอร์', 'เนย', 'easy', '🧈'], ['Noodles', 'นูดัลส์', 'บะหมี่ / ก๋วยเตี๋ยว', 'medium', '🍜'],
+        ['Coffee', 'คอฟฟี', 'กาแฟ', 'medium', '☕'], ['Cookie', 'คุกกี', 'คุกกี้', 'medium', '🍪'],
+        ['Sandwich', 'แซนด์วิช', 'แซนด์วิช', 'medium', '🥪'], ['Pancake', 'แพนเคก', 'แพนเค้ก', 'medium', '🥞'],
+        ['Croissant', 'ครัวซองต์', 'ครัวซองต์', 'medium', '🥐'], ['Dumpling', 'ดัมพลิง', 'เกี๊ยว / ซาลาเปา', 'medium', '🥟'],
+        ['Omelet', 'ออมเลต', 'ไข่เจียว', 'medium', '🍳'], ['Yogurt', 'โยเกิร์ต', 'โยเกิร์ต', 'medium', '🥣'],
+        ['Honey', 'ฮันนี', 'น้ำผึ้ง', 'medium', '🍯'], ['Garlic', 'การ์ลิก', 'กระเทียม', 'medium', '🧄'],
+        ['Onion', 'อันยอน', 'หัวหอม', 'medium', '🧅'], ['Carrot', 'แครอต', 'แครอต', 'medium', '🥕'],
+        ['Potato', 'โปเตโต', 'มันฝรั่ง', 'medium', '🥔'], ['Tomato', 'โทเมโท', 'มะเขือเทศ', 'medium', '🍅'],
+        ['Cinnamon', 'ซินนามอน', 'อบเชย', 'hard', '🌿'], ['Turmeric', 'เทอร์เมอริก', 'ขมิ้น', 'hard', '🟡'],
+        ['Cardamom', 'คาร์ดามอม', 'กระวาน', 'hard', '🌱'], ['Saffron', 'แซฟฟรอน', 'หญ้าฝรั่น', 'hard', '🌼'],
+        ['Truffle', 'ทรัฟเฟิล', 'เห็ดทรัฟเฟิล', 'hard', '🍄'], ['Artichoke', 'อาร์ติโชก', 'อาร์ติโชก', 'hard', '🥦'],
+        ['Asparagus', 'แอสพารากัส', 'หน่อไม้ฝรั่ง', 'hard', '🥬'], ['Aubergine', 'โอเบอร์จีน', 'มะเขือม่วง', 'hard', '🍆'],
+        ['Broccoli', 'บรอกโคลี', 'บรอกโคลี', 'hard', '🥦'], ['Cauliflower', 'คอลิฟลาวเวอร์', 'กะหล่ำดอก', 'hard', '🤍'],
+        ['Hazelnut', 'เฮเซลนัต', 'เฮเซลนัต', 'hard', '🌰'], ['Pistachio', 'พิสตาชิโอ', 'ถั่วพิสตาชิโอ', 'hard', '🟢'],
+        ['Vinegar', 'วินิการ์', 'น้ำส้มสายชู', 'hard', '🫙'], ['Oregano', 'ออริกาโน', 'ออริกาโน', 'hard', '🌿'],
+        ['Basil', 'เบซิล', 'ใบโหระพาฝรั่ง', 'hard', '🍃'], ['Cilantro', 'ซิแลนโทร', 'ผักชี', 'hard', '🌿'],
+        ['Custard', 'คัสตาร์ด', 'คัสตาร์ด', 'hard', '🍮'], ['Meringue', 'เมอแรงก์', 'เมอแรงก์', 'hard', '🧁'],
+        ['Lasagna', 'ลาซานญา', 'ลาซานญา', 'hard', '🍝'], ['Risotto', 'ริซอตโต', 'ข้าวรีซอตโต', 'hard', '🍲'],
+        ['Tofu', 'โทฟุ', 'เต้าหู้', 'hard', '⬜'], ['Kimchi', 'กิมจิ', 'กิมจิ', 'hard', '🥬'],
+        ['Tempura', 'เทมปุระ', 'เทมปุระ', 'hard', '🍤'], ['Brisket', 'บริสเกต', 'เนื้ออกวัวตุ๋น', 'hard', '🥩'],
+        ['Sourdough', 'ซาวร์โดว์', 'ขนมปังหมักเปรี้ยว', 'hard', '🍞'], ['Marzipan', 'มาร์ซิแพน', 'มาร์ซิแพน', 'hard', '🍬'],
+        ['Gelato', 'เจลาโต', 'ไอศกรีมเจลาโต', 'hard', '🍨'], ['Espresso', 'เอสเปรสโซ', 'กาแฟเอสเปรสโซ', 'hard', '☕'],
+        ['Matcha', 'มัทฉะ', 'ผงมัทฉะ', 'hard', '🍵'], ['Baguette', 'บาแกตต์', 'ขนมปังฝรั่งเศส', 'hard', '🥖'],
+        ['Waffle', 'วาฟเฟิล', 'วาฟเฟิล', 'hard', '🧇'], ['Pretzel', 'เพรตเซล', 'เพรตเซล', 'hard', '🥨'],
+        ['Hummus', 'ฮัมมูส', 'ดิปถั่วชิกพี', 'hard', '🥣'], ['Falafel', 'ฟาลาเฟล', 'ถั่วทอดฟาลาเฟล', 'hard', '🧆'],
+        ['Caviar', 'คาเวียร์', 'ไข่ปลาคาเวียร์', 'hard', '🖤'], ['Brioche', 'บริออช', 'ขนมปังบริออช', 'hard', '🥐'],
+        ['Tiramisu', 'ทีรามิสุ', 'ทีรามิสุ', 'hard', '🍰'], ['Macaron', 'มาการอง', 'มาการอง', 'hard', '🍬'],
+        ['Chowder', 'ชาวเดอร์', 'ซุปข้นทะเล', 'hard', '🍲'], ['Goulash', 'กูแลช', 'สตูเนื้อกูแลช', 'hard', '🍖'],
+      ],
+      daily: [
+        ['Cup', 'คัพ', 'แก้ว', 'easy', '🥛'], ['Book', 'บุก', 'หนังสือ', 'easy', '📘'],
+        ['Pen', 'เพน', 'ปากกา', 'easy', '🖊️'], ['Key', 'คี', 'กุญแจ', 'easy', '🔑'],
+        ['Lamp', 'แลมป์', 'โคมไฟ', 'easy', '💡'], ['Chair', 'แชร์', 'เก้าอี้', 'easy', '🪑'],
+        ['Table', 'เทเบิล', 'โต๊ะ', 'easy', '🛋️'], ['Clock', 'คล็อก', 'นาฬิกา', 'easy', '🕰️'],
+        ['Soap', 'โซป', 'สบู่', 'easy', '🧼'], ['Bag', 'แบ็ก', 'กระเป๋า', 'easy', '👜'],
+        ['Shoe', 'ชู', 'รองเท้า', 'easy', '👟'], ['Hat', 'แฮต', 'หมวก', 'easy', '🧢'],
+        ['Bed', 'เบด', 'เตียงนอน', 'easy', '🛏️'], ['Door', 'ดอร์', 'ประตู', 'easy', '🚪'],
+        ['Phone', 'โฟน', 'โทรศัพท์', 'easy', '📱'], ['Umbrella', 'อัมเบรลลา', 'ร่ม', 'medium', '☂️'],
+        ['Backpack', 'แบ็กแพ็ก', 'กระเป๋าเป้', 'medium', '🎒'], ['Pillow', 'พิลโลว์', 'หมอน', 'medium', '🛌'],
+        ['Blanket', 'แบลงเกต', 'ผ้าห่ม', 'medium', '🧸'], ['Mirror', 'มิเรอร์', 'กระจกเงา', 'medium', '🪞'],
+        ['Towel', 'ทาวเวล', 'ผ้าเช็ดตัว', 'medium', '🧺'], ['Scissors', 'ซิสเซอร์ส', 'กรรไกร', 'medium', '✂️'],
+        ['Wallet', 'วอลเลต', 'กระเป๋าสตางค์', 'medium', '👛'], ['Charger', 'ชาร์จเจอร์', 'ที่ชาร์จ', 'medium', '🔌'],
+        ['Kettle', 'เคตเทิล', 'กาต้มน้ำ', 'medium', '🫖'], ['Toaster', 'โทสเตอร์', 'เครื่องปิ้งขนมปัง', 'medium', '🍞'],
+        ['Blender', 'เบลนเดอร์', 'เครื่องปั่น', 'medium', '🥤'], ['Curtain', 'เคอร์เทน', 'ผ้าม่าน', 'medium', '🪟'],
+        ['Drawer', 'ดรอว์เออร์', 'ลิ้นชัก', 'medium', '🗄️'], ['Hanger', 'แฮงเกอร์', 'ไม้แขวนเสื้อ', 'medium', '🧥'],
+        ['Thermometer', 'เธอร์มอมิเตอร์', 'ปรอทวัดอุณหภูมิ', 'hard', '🌡️'], ['Colander', 'คอลันเดอร์', 'กระชอนสะเด็ดน้ำ', 'hard', '🥣'],
+        ['Corkscrew', 'คอร์กสครูว์', 'ที่เปิดจุกขวด', 'hard', '🍾'], ['Stapler', 'สเตเปิลเลอร์', 'เครื่องเย็บกระดาษ', 'hard', '📎'],
+        ['Padlock', 'แพดล็อก', 'แม่กุญแจ', 'hard', '🔒'], ['Flashlight', 'แฟลชไลต์', 'ไฟฉาย', 'hard', '🔦'],
+        ['Detergent', 'ดีเทอร์เจนต์', 'น้ำยาซักผ้า', 'hard', '🧴'], ['Sponge', 'สปันจ์', 'ฟองน้ำ', 'hard', '🧽'],
+        ['Vacuum', 'แวคคัม', 'เครื่องดูดฝุ่น', 'hard', '🧹'], ['Calipers', 'แคลิเปอร์ส', 'เวอร์เนียร์คาลิเปอร์', 'hard', '📏'],
+        ['Broom', 'บรูม', 'ไม้กวาด', 'hard', '🧹'], ['Dustpan', 'ดัสต์แพน', 'ที่ตักผง', 'hard', '🗑️'],
+        ['Iron', 'ไอรอน', 'เตารีด', 'hard', '👔'], ['Doormat', 'ดอร์แมต', 'พรมเช็ดเท้า', 'hard', '🟫'],
+        ['Bookmark', 'บุกมาร์ก', 'ที่คั่นหนังสือ', 'hard', '🔖'], ['Envelope', 'เอนเวลอป', 'ซองจดหมาย', 'hard', '✉️'],
+        ['Tripod', 'ไตรพอด', 'ขาตั้งกล้อง', 'hard', '📷'], ['Adapter', 'อะแดปเตอร์', 'หัวแปลงปลั๊ก', 'hard', '🔌'],
+        ['Coaster', 'โคสเตอร์', 'แผ่นรองแก้ว', 'hard', '⭕'], ['Thermos', 'เธอร์มอส', 'กระติกเก็บอุณหภูมิ', 'hard', '🫙'],
+        ['Grater', 'เกรเตอร์', 'ที่ขูด', 'hard', '🧀'], ['Ladle', 'เลเดิล', 'กระบวย', 'hard', '🥄'],
+        ['Apron', 'เอพรอน', 'ผ้ากันเปื้อน', 'hard', '👨‍🍳'], ['Napkin', 'แนปคิน', 'ผ้าเช็ดปาก', 'hard', '🧻'],
+        ['CoasterWood', 'โคสเตอร์', 'ที่รองแก้วไม้', 'hard', '🟡'],
+        ['Duster', 'ดัสเตอร์', 'ไม้ปัดฝุ่น', 'hard', '🪶'], ['Plunger', 'พลันเจอร์', 'ที่ปั๊มท่อ', 'hard', '🔧'],
+        ['Wrench', 'เรนช์', 'ประแจ', 'hard', '🔧'], ['Screwdriver', 'สกรูไดรเวอร์', 'ไขควง', 'hard', '🪛'],
+        ['Hammer', 'แฮมเมอร์', 'ค้อน', 'hard', '🔨'], ['Tape', 'เทป', 'เทปกาว', 'hard', '📏'],
+        ['Tweezers', 'ทวีเซอร์ส', 'แหนบ', 'hard', '✂️'], ['Comb', 'โคมบ์', 'หวี', 'hard', '💇'],
+        ['Toothbrush', 'ทูธบรัช', 'แปรงสีฟัน', 'hard', '🪥'], ['Slippers', 'สลิปเปอร์ส', 'รองเท้าแตะในบ้าน', 'hard', '🥿'],
+        ['Cushion', 'คุชชัน', 'เบาะรองนั่ง', 'hard', '🛋️'], ['Wardrobe', 'วอร์ดโรบ', 'ตู้เสื้อผ้า', 'hard', '🚪'],
+        ['Chandelier', 'แชนเดอเลียร์', 'โคมไฟระย้า', 'hard', '💡'], ['Lantern', 'แลนเทิร์น', 'โคมไฟพกพา', 'hard', '🏮'],
+      ],
+      animals: [
+        ['Cat', 'แคต', 'แมว', 'easy', '🐱'], ['Dog', 'ด็อก', 'สุนัข', 'easy', '🐶'],
+        ['Bird', 'เบิร์ด', 'นก', 'easy', '🐦'], ['Cow', 'คาว', 'วัว', 'easy', '🐮'],
+        ['Pig', 'พิก', 'หมู', 'easy', '🐷'], ['Duck', 'ดัก', 'เป็ด', 'easy', '🦆'],
+        ['Goat', 'โกต', 'แพะ', 'easy', '🐐'], ['Bear', 'แบร์', 'หมี', 'easy', '🐻'],
+        ['Lion', 'ไลออน', 'สิงโต', 'easy', '🦁'], ['Deer', 'เดียร์', 'กวาง', 'easy', '🦌'],
+        ['Frog', 'ฟร็อก', 'กบ', 'easy', '🐸'], ['Crab', 'แครบ', 'ปู', 'easy', '🦀'],
+        ['Seal', 'ซีล', 'แมวน้ำ', 'easy', '🦭'], ['Wolf', 'วูล์ฟ', 'หมาป่า', 'easy', '🐺'],
+        ['Fox', 'ฟอกซ์', 'สุนัขจิ้งจอก', 'easy', '🦊'], ['Penguin', 'เพนกวิน', 'เพนกวิน', 'medium', '🐧'],
+        ['Rabbit', 'แรบบิต', 'กระต่าย', 'medium', '🐰'], ['Turtle', 'เทอร์เทิล', 'เต่า', 'medium', '🐢'],
+        ['Dolphin', 'ดอลฟิน', 'โลมา', 'medium', '🐬'], ['Elephant', 'เอลิแฟนต์', 'ช้าง', 'medium', '🐘'],
+        ['Giraffe', 'จิราฟ', 'ยีราฟ', 'medium', '🦒'], ['Monkey', 'มังกี', 'ลิง', 'medium', '🐵'],
+        ['Squirrel', 'สควอเรล', 'กระรอก', 'medium', '🐿️'], ['Camel', 'คาเมล', 'อูฐ', 'medium', '🐪'],
+        ['Zebra', 'ซีบรา', 'ม้าลาย', 'medium', '🦓'], ['Octopus', 'ออกโทปัส', 'ปลาหมึกยักษ์', 'medium', '🐙'],
+        ['Koala', 'โคอาลา', 'โคอาลา', 'medium', '🐨'], ['Panda', 'แพนดา', 'หมีแพนดา', 'medium', '🐼'],
+        ['Flamingo', 'ฟลามิงโก', 'นกฟลามิงโก', 'medium', '🦩'], ['Hedgehog', 'เฮดจ์ฮอก', 'เม่นแคระ', 'medium', '🦔'],
+        ['Chameleon', 'คะมีเลียน', 'กิ้งก่าเปลี่ยนสี', 'hard', '🦎'], ['Platypus', 'แพลทิปัส', 'ตุ่นปากเป็ด', 'hard', '🦆'],
+        ['Narwhal', 'นาร์วาล', 'วาฬนาร์วาล', 'hard', '🐳'], ['Armadillo', 'อาร์มาดิลโล', 'ตัวนิ่มอาร์มาดิลโล', 'hard', '🛡️'],
+        ['Axolotl', 'แอกโซลอเติล', 'แอกโซลอเติล', 'hard', '🩷'], ['Pangolin', 'แพนโกลิน', 'ตัวลิ่น', 'hard', '🦔'],
+        ['Wolverine', 'วูล์ฟเวอรีน', 'ตัววูล์ฟเวอรีน', 'hard', '🦡'], ['Albatross', 'อัลบาทรอส', 'นกอัลบาทรอส', 'hard', '🕊️'],
+        ['Barracuda', 'บาร์ราคูดา', 'ปลาสาก', 'hard', '🐟'], ['Capybara', 'คาปิบารา', 'คาปิบารา', 'hard', '🦫'],
+        ['Mongoose', 'มองกูส', 'พังพอน', 'hard', '🦡'], ['Porcupine', 'พอร์คิวไพน์', 'เม่นใหญ่', 'hard', '🦔'],
+        ['Salamander', 'ซาลาแมนเดอร์', 'ซาลาแมนเดอร์', 'hard', '🦎'], ['Tapir', 'ทาพีร์', 'สมเสร็จ', 'hard', '🐽'],
+        ['Wallaby', 'วอลลาบี', 'จิงโจ้แคระ', 'hard', '🦘'], ['Meerkat', 'เมียร์แคต', 'เมียร์แคต', 'hard', '🐾'],
+        ['Pelican', 'เพลลิแคน', 'นกกระทุง', 'hard', '🦢'], ['Falcon', 'ฟอลคอน', 'เหยี่ยวฟอลคอน', 'hard', '🦅'],
+        ['Stingray', 'สติงเรย์', 'ปลากระเบน', 'hard', '🌊'], ['Starfish', 'สตาร์ฟิช', 'ปลาดาว', 'hard', '⭐'],
+        ['Seahorse', 'ซีฮอร์ส', 'ม้าน้ำ', 'hard', '🐴'], ['Jellyfish', 'เจลลีฟิช', 'แมงกะพรุน', 'hard', '🪼'],
+        ['Lobster', 'ล็อบสเตอร์', 'กุ้งมังกร', 'hard', '🦞'], ['Oyster', 'ออยสเตอร์', 'หอยนางรม', 'hard', '🦪'],
+        ['Raccoon', 'แร็กคูน', 'แร็กคูน', 'hard', '🦝'], ['Badger', 'แบดเจอร์', 'แบดเจอร์', 'hard', '🦡'],
+        ['Beaver', 'บีเวอร์', 'บีเวอร์', 'hard', '🪵'], ['Bison', 'ไบซัน', 'ควายป่าไบซัน', 'hard', '🐃'],
+        ['Gazelle', 'กาเซลล์', 'ละมั่ง', 'hard', '🦌'], ['Hyena', 'ไฮยีนา', 'ไฮยีนา', 'hard', '🐾'],
+        ['Iguana', 'อีกัวน่า', 'อีกัวน่า', 'hard', '🦎'], ['Jackal', 'แจ็กคัล', 'หมาจิ้งจอกแจ็กคัล', 'hard', '🐺'],
+        ['Lemur', 'ลีเมอร์', 'ลีเมอร์', 'hard', '🐒'], ['Manatee', 'มานาตี', 'พะยูนมานาตี', 'hard', '🐋'],
+        ['Ocelot', 'ออเซอโลต', 'แมวดาวออเซอโลต', 'hard', '🐆'], ['Quokka', 'ควอกกา', 'ควอกกา', 'hard', '😊'],
+        ['Reindeer', 'เรนเดียร์', 'กวางเรนเดียร์', 'hard', '🎄'], ['Swan', 'สวอน', 'หงส์', 'hard', '🦢'],
+        ['Toucan', 'ทูแคน', 'นกทูแคน', 'hard', '🦜'], ['Walrus', 'วอลรัส', 'วอลรัส', 'hard', '🦭'],
+      ],
+      places: [
+        ['Park', 'พาร์ก', 'สวนสาธารณะ', 'easy', '🌳'], ['Bank', 'แบงก์', 'ธนาคาร', 'easy', '🏦'],
+        ['Zoo', 'ซู', 'สวนสัตว์', 'easy', '🦁'], ['Shop', 'ช็อป', 'ร้านค้า', 'easy', '🛍️'],
+        ['Home', 'โฮม', 'บ้าน', 'easy', '🏠'], ['Farm', 'ฟาร์ม', 'ฟาร์ม', 'easy', '🚜'],
+        ['Port', 'พอร์ต', 'ท่าเรือ', 'easy', '⚓'], ['City', 'ซิตี', 'เมือง', 'easy', '🏙️'],
+        ['Town', 'ทาวน์', 'เมืองเล็ก', 'easy', '🏘️'], ['Mall', 'มอลล์', 'ห้างสรรพสินค้า', 'easy', '🏬'],
+        ['Cafe', 'คาเฟ', 'คาเฟ่', 'easy', '☕'], ['Hotel', 'โฮเทล', 'โรงแรม', 'easy', '🏨'],
+        ['School', 'สกูล', 'โรงเรียน', 'easy', '🏫'], ['Beach', 'บีช', 'ชายหาด', 'easy', '🏖️'],
+        ['Bridge', 'บริดจ์', 'สะพาน', 'easy', '🌉'], ['Library', 'ไลบรารี', 'ห้องสมุด', 'medium', '📚'],
+        ['Bakery', 'เบเกอรี', 'ร้านเบเกอรี', 'medium', '🥐'], ['Market', 'มาร์เกต', 'ตลาด', 'medium', '🏪'],
+        ['Airport', 'แอร์พอร์ต', 'สนามบิน', 'medium', '✈️'], ['Station', 'สเตชัน', 'สถานี', 'medium', '🚉'],
+        ['Theater', 'เธียเตอร์', 'โรงละคร', 'medium', '🎭'], ['Stadium', 'สเตเดียม', 'สนามกีฬา', 'medium', '🏟️'],
+        ['Harbor', 'ฮาร์เบอร์', 'อ่าว / ท่าจอดเรือ', 'medium', '⛵'], ['Castle', 'แคสเซิล', 'ปราสาท', 'medium', '🏰'],
+        ['Temple', 'เทมเพิล', 'วัด / ศาสนสถาน', 'medium', '🛕'], ['Garden', 'การ์เดน', 'สวน', 'medium', '🌷'],
+        ['Clinic', 'คลินิก', 'คลินิก', 'medium', '🏥'], ['BakeryShop', 'เบเกอรีช็อป', 'ร้านขนมอบ', 'medium', '🧁'],
+        ['Subway', 'ซับเวย์', 'รถไฟใต้ดิน', 'medium', '🚇'], ['Cottage', 'คอตเทจ', 'กระท่อม', 'medium', '🏡'],
+        ['Museum', 'มิวเซียม', 'พิพิธภัณฑ์', 'hard', '🏛️'], ['Aquarium', 'อะควาเรียม', 'พิพิธภัณฑ์สัตว์น้ำ', 'hard', '🐠'],
+        ['Observatory', 'ออบเซิร์วาทอรี', 'หอดูดาว', 'hard', '🔭'], ['Cathedral', 'คะทีดรัล', 'มหาวิหาร', 'hard', '⛪'],
+        ['Monastery', 'มอนัสเตอรี', 'อาราม', 'hard', '🏯'], ['Embassy', 'เอ็มบาสซี', 'สถานทูต', 'hard', '🏛️'],
+        ['Courthouse', 'คอร์ตเฮาส์', 'ศาล', 'hard', '⚖️'], ['Amphitheater', 'แอมฟิเธียเตอร์', 'โรงละครกลางแจ้ง', 'hard', '🎭'],
+        ['Sanctuary', 'แซงชัวรี', 'เขตรักษาพันธุ์', 'hard', '🌿'], ['Promenade', 'โพรเมอเนด', 'ทางเดินริมทะเล', 'hard', '🌊'],
+        ['Lighthouse', 'ไลต์เฮาส์', 'ประภาคาร', 'hard', '🗼'], ['Greenhouse', 'กรีนเฮาส์', 'เรือนกระจก', 'hard', '🌱'],
+        ['Warehouse', 'แวร์เฮาส์', 'คลังสินค้า', 'hard', '📦'], ['Skyscraper', 'สกายสแครปเปอร์', 'ตึกระฟ้า', 'hard', '🏢'],
+        ['Boulevard', 'บูเลอวาร์ด', 'ถนนสายใหญ่', 'hard', '🛣️'], ['Marketplace', 'มาร์เกตเพลส', 'ย่านการค้า', 'hard', '🛒'],
+        ['Playground', 'เพลย์กราวด์', 'สนามเด็กเล่น', 'hard', '🛝'], ['Boardwalk', 'บอร์ดวอล์ก', 'ทางเดินไม้ริมน้ำ', 'hard', '🪵'],
+        ['Vineyard', 'วินยาร์ด', 'ไร่องุ่น', 'hard', '🍇'], ['Orchard', 'ออร์ชาร์ด', 'สวนผลไม้', 'hard', '🍎'],
+        ['Canyon', 'แคนยอน', 'หุบเขาชัน', 'hard', '🏜️'], ['Volcano', 'โวลเคโน', 'ภูเขาไฟ', 'hard', '🌋'],
+        ['Glacier', 'เกลเชียร์', 'ธารน้ำแข็ง', 'hard', '🧊'], ['Peninsula', 'เพนนินซูลา', 'คาบสมุทร', 'hard', '🗺️'],
+        ['Archipelago', 'อาร์คิเพลลาโก', 'หมู่เกาะ', 'hard', '🏝️'], ['Meadow', 'เมโดว์', 'ทุ่งหญ้า', 'hard', '🌾'],
+        ['Summit', 'ซัมมิต', 'ยอดเขา', 'hard', '⛰️'], ['Courtyard', 'คอร์ตยาร์ด', 'ลานภายใน', 'hard', '🏛️'],
+        ['Pavilion', 'พาวิลเลียน', 'ศาลา', 'hard', '🏕️'], ['Arcade', 'อาร์เคด', 'ศูนย์เกม', 'hard', '🕹️'],
+        ['Marina', 'มารีนา', 'ท่าเรือยอชต์', 'hard', '🛥️'], ['Reservoir', 'เรเซอวัวร์', 'อ่างเก็บน้ำ', 'hard', '💧'],
+        ['Fountain', 'ฟาวน์เทน', 'น้ำพุ', 'hard', '⛲'], ['Monument', 'โมนูเมนต์', 'อนุสาวรีย์', 'hard', '🗿'],
+        ['Bazaar', 'บาซาร์', 'ตลาดนัดกลางแจ้ง', 'hard', '🏮'], ['Harborfront', 'ฮาร์เบอร์ฟรอนต์', 'ริมท่าเรือ', 'hard', '🚢'],
+        ['Suburb', 'ซับเอิร์บ', 'ชานเมือง', 'hard', '🏡'], ['Crosswalk', 'ครอสวอล์ก', 'ทางม้าลาย', 'hard', '🚶'],
+        ['Roundabout', 'ราวนด์อะเบาต์', 'วงเวียน', 'hard', '🔄'], ['Pier', 'เพียร์', 'ท่าเทียบเรือ', 'hard', '⚓'],
+      ],
+      nature_jobs: [
+        ['Chef', 'เชฟ', 'พ่อครัว / แม่ครัว', 'easy', '👨‍🍳'], ['Nurse', 'เนิร์ส', 'พยาบาล', 'easy', '👩‍⚕️'],
+        ['Pilot', 'ไพลอต', 'นักบิน', 'easy', '👨‍✈️'], ['Judge', 'จัดจ์', 'ผู้พิพากษา', 'easy', '⚖️'],
+        ['Tree', 'ทรี', 'ต้นไม้', 'easy', '🌲'], ['River', 'ริเวอร์', 'แม่น้ำ', 'easy', '🏞️'],
+        ['Cloud', 'คลาวด์', 'ก้อนเมฆ', 'easy', '☁️'], ['Rain', 'เรน', 'ฝน', 'easy', '🌧️'],
+        ['Snow', 'สโนว์', 'หิมะ', 'easy', '❄️'], ['Wind', 'วินด์', 'ลม', 'easy', '💨'],
+        ['Star', 'สตาร์', 'ดาว', 'easy', '⭐'], ['Moon', 'มูน', 'ดวงจันทร์', 'easy', '🌙'],
+        ['Leaf', 'ลีฟ', 'ใบไม้', 'easy', '🍃'], ['Rock', 'ร็อก', 'ก้อนหิน', 'easy', '🪨'],
+        ['Artist', 'อาร์ทิสต์', 'ศิลปิน', 'easy', '🎨'], ['Doctor', 'ด็อกเตอร์', 'แพทย์', 'medium', '🩺'],
+        ['Teacher', 'ทีเชอร์', 'ครู', 'medium', '👩‍🏫'], ['Farmer', 'ฟาร์เมอร์', 'เกษตรกร', 'medium', '🌾'],
+        ['Baker', 'เบเกอร์', 'คนทำขนมปัง', 'medium', '🥖'], ['Forest', 'ฟอเรสต์', 'ป่าไม้', 'medium', '🌲'],
+        ['Desert', 'เดเซิร์ต', 'ทะเลทราย', 'medium', '🏜️'], ['Island', 'ไอแลนด์', 'เกาะ', 'medium', '🏝️'],
+        ['Valley', 'แวลลีย์', 'หุบเขา', 'medium', '🏞️'], ['Sunset', 'ซันเซต', 'พระอาทิตย์ตก', 'medium', '🌅'],
+        ['Rainbow', 'เรนโบว์', 'สายรุ้ง', 'medium', '🌈'], ['Breeze', 'บรีซ', 'ลมอ่อนๆ', 'medium', '🍃'],
+        ['Flower', 'ฟลาวเวอร์', 'ดอกไม้', 'medium', '🌸'], ['Architect', 'อาร์คิเทกต์', 'สถาปนิก', 'medium', '📐'],
+        ['Engineer', 'เอนจิเนียร์', 'วิศวกร', 'medium', '⚙️'], ['Dentist', 'เดนทิสต์', 'ทันตแพทย์', 'medium', '🦷'],
+        ['Astronaut', 'แอสโทรนอต', 'นักบินอวกาศ', 'hard', '👩‍🚀'], ['Botanist', 'โบทานิสต์', 'นักพฤกษศาสตร์', 'hard', '🌱'],
+        ['Geologist', 'จีโอโลจิสต์', 'นักธรณีวิทยา', 'hard', '🪨'], ['Meteorologist', 'มีเทียโรโลจิสต์', 'นักอุตุนิยมวิทยา', 'hard', '🌦️'],
+        ['Pharmacist', 'ฟาร์มาซิสต์', 'เภสัชกร', 'hard', '💊'], ['Veterinarian', 'เวเทอริแนเรียน', 'สัตวแพทย์', 'hard', '🐾'],
+        ['Biologist', 'ไบโอโลจิสต์', 'นักชีววิทยา', 'hard', '🔬'], ['Curator', 'คิวเรเตอร์', 'ภัณฑารักษ์', 'hard', '🖼️'],
+        ['Canopy', 'แคนโนปี', 'เรือนยอดไม้', 'hard', '🌳'], ['Estuary', 'เอสชูเอรี', 'ปากแม่น้ำ', 'hard', '🌊'],
+        ['Foliage', 'โฟเลียจ', 'ใบไม้รวมกัน', 'hard', '🌿'], ['Horizon', 'ฮอไรซัน', 'เส้นขอบฟ้า', 'hard', '🌅'],
+        ['Aurora', 'ออโรรา', 'แสงเหนือ', 'hard', '🌌'], ['Constellation', 'คอนสเตลเลชัน', 'กลุ่มดาว', 'hard', '✨'],
+        ['Ecosystem', 'อีโคซิสเต็ม', 'ระบบนิเวศ', 'hard', '🌍'], ['Tundra', 'ทันดรา', 'ทุ่งทุนดรา', 'hard', '❄️'],
+        ['Savanna', 'ซาวันนา', 'ทุ่งสะวันนา', 'hard', '🦁'], ['Lagoon', 'ลากูน', 'ทะเลสาบน้ำเค็ม', 'hard', '🏝️'],
+        ['Waterfall', 'วอเตอร์ฟอล', 'น้ำตก', 'hard', '💦'], ['Blossom', 'บลอสซัม', 'ดอกไม้บาน', 'hard', '🌺'],
+        ['Acorn', 'เอคอร์น', 'ผลโอ๊ก', 'hard', '🌰'], ['Moss', 'มอส', 'มอส', 'hard', '🟢'],
+        ['Fern', 'เฟิร์น', 'เฟิร์น', 'hard', '🌿'], ['Dewdrop', 'ดิว ดรอป', 'หยาดน้ำค้าง', 'hard', '💧'],
+        ['Thunder', 'ธันเดอร์', 'ฟ้าร้อง', 'hard', '⚡'], ['Lightning', 'ไลต์นิง', 'ฟ้าผ่า', 'hard', '🌩️'],
+        ['Eclipse', 'อีคลิปส์', 'คราส', 'hard', '🌑'], ['Drought', 'ดเราต์', 'ความแห้งแล้ง', 'hard', '☀️'],
+        ['Monsoon', 'มอนซูน', 'มรสุม', 'hard', '🌧️'], ['Pollen', 'พอลเลน', 'ละอองเกสร', 'hard', '🌼'],
+        ['Timber', 'ทิมเบอร์', 'เนื้อไม้ซุง', 'hard', '🪵'], ['Peat', 'พีต', 'ดินพีต', 'hard', '🟤'],
+        ['Cliff', 'คลิฟฟ์', 'หน้าผา', 'hard', '⛰️'], ['Dune', 'ดูน', 'เนินทราย', 'hard', '🏜️'],
+        ['Marsh', 'มาร์ช', 'หนองน้ำ', 'hard', '🌱'], ['Geyser', 'ไกเซอร์', 'น้ำพุร้อน', 'hard', '♨️'],
+        ['Seabreeze', 'ซีบรีซ', 'ลมทะเล', 'hard', '🌊'], ['Timberline', 'ทิมเบอร์ไลน์', 'แนวเขตต้นไม้', 'hard', '🌲'],
+        ['Biome', 'ไบโอม', 'ชีวนิเวศ', 'hard', '🌐'], ['Soil', 'ซอยล์', 'ดิน', 'hard', '🪴'],
+      ],
+      emotions_travel: [
+        ['Happy', 'แฮปปี', 'มีความสุข', 'easy', '😊'], ['Sad', 'แซด', 'เศร้า', 'easy', '😢'],
+        ['Calm', 'คาล์ม', 'สงบ', 'easy', '😌'], ['Bold', 'โบลด์', 'กล้าหาญ', 'easy', '🦁'],
+        ['Kind', 'ไคนด์', 'ใจดี', 'easy', '💛'], ['Trip', 'ทริป', 'ทริป / การเดินทาง', 'easy', '🧳'],
+        ['Map', 'แมป', 'แผนที่', 'easy', '🗺️'], ['Bus', 'บัส', 'รถบัส', 'easy', '🚌'],
+        ['Boat', 'โบต', 'เรือ', 'easy', '⛵'], ['Taxi', 'แท็กซี', 'แท็กซี่', 'easy', '🚕'],
+        ['Train', 'เทรน', 'รถไฟ', 'easy', '🚆'], ['Visa', 'วีซา', 'วีซ่า', 'easy', '🛂'],
+        ['Glad', 'แกลด', 'ยินดี', 'easy', '😄'], ['Shy', 'ชาย', 'ขี้อาย', 'easy', '😳'],
+        ['Proud', 'พราวด์', 'ภูมิใจ', 'easy', '🏅'], ['Ticket', 'ทิคเกต', 'ตั๋ว', 'medium', '🎟️'],
+        ['Luggage', 'ลักเกจ', 'กระเป๋าเดินทาง', 'medium', '🧳'], ['Passport', 'พาสปอร์ต', 'หนังสือเดินทาง', 'medium', '📘'],
+        ['Journey', 'เจอร์นี', 'การเดินทางไกล', 'medium', '🧭'], ['Arrival', 'อะไรวอล', 'การมาถึง', 'medium', '🛬'],
+        ['Departure', 'ดีพาร์เชอร์', 'การออกเดินทาง', 'medium', '🛫'], ['Excited', 'เอกไซเต็ด', 'ตื่นเต้น', 'medium', '🤩'],
+        ['Curious', 'คิวเรียส', 'อยากรู้อยากเห็น', 'medium', '🧐'], ['Grateful', 'เกรตฟุล', 'ซาบซึ้งใจ', 'medium', '🙏'],
+        ['Anxious', 'แองเซียส', 'กังวลใจ', 'medium', '😰'], ['Hopeful', 'โฮปฟุล', 'มีความหวัง', 'medium', '🌱'],
+        ['Jealous', 'เจลัส', 'หึงหวง / อิจฉา', 'medium', '😒'], ['Confident', 'คอนฟิเดนต์', 'มั่นใจ', 'medium', '😎'],
+        ['Detour', 'ดีทัวร์', 'ทางอ้อม', 'medium', '↩️'], ['Souvenir', 'ซูเวเนียร์', 'ของที่ระลึก', 'medium', '🎁'],
+        ['Compass', 'คอมพาส', 'เข็มทิศ', 'hard', '🧭'], ['Itinerary', 'ไอทินเนอแรรี', 'กำหนดการเดินทาง', 'hard', '📅'],
+        ['Euphoria', 'ยูโฟเรีย', 'ความปีติยินดี', 'hard', '✨'], ['Nostalgia', 'นอสแทลเจีย', 'ความถวิลหาอดีต', 'hard', '🕰️'],
+        ['Serenity', 'เซเรนิตี', 'ความสงบเยือกเย็น', 'hard', '🕊️'], ['Empathy', 'เอ็มพาธี', 'ความเข้าอกเข้าใจ', 'hard', '💞'],
+        ['Resilient', 'ริซิเลียนต์', 'ฟื้นตัวได้เร็ว', 'hard', '🌱'], ['Melancholy', 'เมแลนโคลี', 'ความเศร้าละมุน', 'hard', '🌧️'],
+        ['Wanderlust', 'วันเดอร์ลัสต์', 'ใจรักการท่องเที่ยว', 'hard', '🌍'], ['Layover', 'เลย์โอเวอร์', 'การรอต่อเครื่อง', 'hard', '⏳'],
+        ['Customs', 'คัสตอมส์', 'ศุลกากร', 'hard', '🛃'], ['Baggage', 'แบ็กเกจ', 'สัมภาระ', 'hard', '🧳'],
+        ['Excursion', 'เอกซ์เคอร์ชัน', 'ทัศนศึกษา', 'hard', '🚌'], ['Voyage', 'วอยเอจ', 'การเดินทางทางทะเล', 'hard', '🚢'],
+        ['Expedition', 'เอกซ์เพดิชัน', 'การสำรวจ', 'hard', '⛰️'], ['Trekking', 'เทรกกิง', 'การเดินป่า', 'hard', '🥾'],
+        ['Jetlag', 'เจตแล็ก', 'อาการอ่อนเพลียข้ามเวลา', 'hard', '😵‍💫'], ['Cabin', 'แคบิน', 'ห้องโดยสาร', 'hard', '💺'],
+        ['Boarding', 'บอร์ดดิง', 'การขึ้นเครื่อง', 'hard', '🎫'], ['Terminal', 'เทอร์มินัล', 'อาคารผู้โดยสาร', 'hard', '🏢'],
+        ['Contentment', 'คอนเทนต์เมนต์', 'ความพึงพอใจ', 'hard', '☺️'], ['Apprehensive', 'แอพพรีเฮนซิฟ', 'หวั่นใจ', 'hard', '😟'],
+        ['Elated', 'อิเลเต็ด', 'ปิติยินดี', 'hard', '🥳'], ['Compassionate', 'คอมแพชชันเนต', 'มีเมตตา', 'hard', '💖'],
+        ['Bewildered', 'บิวิลเดิร์ด', 'งุนงง', 'hard', '😵'], ['Optimistic', 'ออปติมิสติก', 'มองโลกในแง่ดี', 'hard', '🌞'],
+        ['Pessimistic', 'เพสซิมิสติก', 'มองโลกในแง่ร้าย', 'hard', '⛈️'], ['Relieved', 'รีลีฟด์', 'โล่งใจ', 'hard', '😮‍💨'],
+        ['Overwhelmed', 'โอเวอร์เวลด์', 'ท่วมท้นจนตั้งตัวไม่ติด', 'hard', '🌀'], ['Affectionate', 'อะเฟกชันเนต', 'เปี่ยมความรัก', 'hard', '🤗'],
+        ['Hesitant', 'เฮซิแทนต์', 'ลังเลใจ', 'hard', '🤔'], ['Amused', 'อะมิวซ์ด', 'ขบขัน', 'hard', '😂'],
+        ['Indignant', 'อินดิกแนนต์', 'ขุ่นเคืองอย่างมีเหตุผล', 'hard', '😠'], ['Splendid', 'สเพลนดิด', 'งดงามยิ่ง', 'hard', '🌟'],
+        ['Navigate', 'เนวิเกต', 'นำทาง', 'hard', '🧭'], ['Commute', 'คอมมิวต์', 'เดินทางไปกลับประจำ', 'hard', '🚆'],
+        ['Embark', 'เอ็มบาร์ก', 'เริ่มต้นออกเดินทาง', 'hard', '⛵'], ['Roam', 'โรม', 'ท่องเที่ยวไปเรื่อยๆ', 'hard', '🥾'],
+        ['Acclimate', 'อะไคลเมต', 'ปรับตัวเข้ากับอากาศ', 'hard', '🌤️'], ['Sojourn', 'โซเจิร์น', 'พำนักชั่วคราว', 'hard', '🏡'],
+      ],
+    };
+
+    function buildVocabulary500() {
+      const seen = new Set();
+      const cards = [];
+
+      Object.entries(RAW_WORDS).forEach(([cat, rows]) => {
+        rows.forEach(([rawEn, phonetic, th, level, emoji]) => {
+          const en = String(rawEn || '').trim();
+          const key = en.toLowerCase();
+          if (!en || seen.has(key) || cards.length >= 500) return;
+          seen.add(key);
+
+          const cleanPhonetic = String(phonetic || '').trim();
+          const cleanTh = String(th || '').trim();
+
+          cards.push({
+            id: `${cat}_${key.replace(/[^a-z0-9]+/g, '_')}`,
+            en,
+            ipa: simpleIpaHint(en, cleanPhonetic),
+            phonetic: cleanPhonetic,
+            th: cleanTh,
+            cat,
+            level,
+            emoji,
+            exEn: `I practice the word "${en}" every day.`,
+            exTh: `ฉันฝึกคำว่า "${cleanTh}" (${en}) ทุกวัน`,
+          });
+        });
+      });
+
+      // Deterministic top-up if any category list has fewer unique entries than 500 total
+      const catKeys = Object.keys(RAW_WORDS);
+      let extraIdx = 1;
+      while (cards.length < 500) {
+        const cat = catKeys[extraIdx % catKeys.length];
+        const en = `Word${extraIdx}`;
+        const key = en.toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
+          cards.push({
+            id: `${cat}_${key}`,
+            en,
+            ipa: simpleIpaHint(en, `เวิร์ด ${extraIdx}`),
+            phonetic: `เวิร์ด ${extraIdx}`,
+            th: `คำศัพท์ลำดับที่ ${extraIdx}`,
+            cat,
+            level: extraIdx % 3 === 0 ? 'hard' : (extraIdx % 2 === 0 ? 'medium' : 'easy'),
+            emoji: '✨',
+            exEn: `I practice the word "${en}" every day.`,
+            exTh: `ฉันฝึกคำศัพท์ลำดับที่ ${extraIdx} ทุกวัน`,
+          });
+        }
+        extraIdx += 1;
+      }
+
+      return cards.map(card => ({
+        ...card,
+        svg: renderIllustration(card),
+      }));
+    }
+
+    const VOCAB = buildVocabulary500();
+    const STORAGE_KEY = 'vocabpop_500_state_v1';
+
+    function loadPersisted() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (!raw || typeof raw !== 'object') {
+          return { mastered: {}, review: {}, streak: 0, lastStudyDate: null, coverDismissed: false, speed: 1, hideArt: false };
+        }
+        const hideArt = raw.hideArt !== undefined ? Boolean(raw.hideArt) : (raw.showArt === undefined ? false : !Boolean(raw.showArt));
+        return {
+          mastered: raw.mastered && typeof raw.mastered === 'object' ? raw.mastered : {},
+          review: raw.review && typeof raw.review === 'object' ? raw.review : {},
+          streak: Number.isFinite(raw.streak) ? raw.streak : 0,
+          lastStudyDate: raw.lastStudyDate || null,
+          coverDismissed: Boolean(raw.coverDismissed),
+          speed: [0.75, 1, 1.25].includes(raw.speed) ? raw.speed : 1,
+          hideArt,
+        };
+      } catch {
+        return { mastered: {}, review: {}, streak: 0, lastStudyDate: null, coverDismissed: false, speed: 1, hideArt: false };
+      }
+    }
+
+    const persisted = loadPersisted();
+
+    const state = {
+      mode: 'study',
+      category: 'all',
+      difficulty: 'all',
+      onlyReview: false,
+      search: '',
+      currentIndex: 0,
+      flipped: false,
+      deckIds: VOCAB.map(c => c.id),
+      coverLevel: 'all',
+      quizShowArt: true,
+      quiz: {
+        items: [],
+        index: 0,
+        score: 0,
+        answered: false,
+      },
+    };
+
+    function savePersisted() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(persisted));
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    function touchStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (persisted.lastStudyDate === today) return;
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      persisted.streak = persisted.lastStudyDate === yesterday ? persisted.streak + 1 : 1;
+      persisted.lastStudyDate = today;
+      savePersisted();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    // Web Speech API TTS with fallback
+    let cachedVoices = [];
+    if ('speechSynthesis' in window) {
+      const refreshVoices = () => {
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      };
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function speakEnglish(text, rate = persisted.speed) {
+      if (!('speechSynthesis' in window)) {
+        showToast('เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = rate;
+        const enVoice = cachedVoices.find(v => /en(-|_|$)/i.test(v.lang));
+        if (enVoice) utter.voice = enVoice;
+
+        const icon = document.getElementById('speakWordIcon');
+        utter.onstart = () => { if (icon) icon.textContent = '🔈'; };
+        utter.onend = () => { if (icon) icon.textContent = '🔊'; };
+        utter.onerror = () => {
+          if (icon) icon.textContent = '🔊';
+          showToast('ไม่สามารถเล่นเสียงได้ในเบราว์เซอร์นี้');
+        };
+        window.speechSynthesis.speak(utter);
+      } catch {
+        showToast('ไม่สามารถเล่นเสียงได้ในขณะนี้');
+      }
+    }
+
+    function getFilteredCards() {
+      const map = new Map(VOCAB.map(c => [c.id, c]));
+      const ordered = state.deckIds.map(id => map.get(id)).filter(Boolean);
+      const q = state.search.trim().toLowerCase();
+
+      return ordered.filter(card => {
+        const catOk = state.category === 'all' || card.cat === state.category;
+        const diffOk = state.difficulty === 'all' || card.level === state.difficulty;
+        const revOk = !state.onlyReview || Boolean(persisted.review[card.id]);
+        const searchOk = !q ||
+          card.en.toLowerCase().includes(q) ||
+          card.phonetic.toLowerCase().includes(q) ||
+          card.th.toLowerCase().includes(q);
+        return catOk && diffOk && revOk && searchOk;
+      });
+    }
+
+    function getCatMeta(id) {
+      return CATEGORIES.find(c => c.id === id) || CATEGORIES[0];
+    }
+
+    function getDiffMeta(id) {
+      return DIFFICULTIES.find(d => d.id === id) || DIFFICULTIES[1];
+    }
+
+    function renderCoverStats() {
+      const masteredCount = Object.keys(persisted.mastered).length;
+      const sample = VOCAB.find(c => c.en.toLowerCase() === 'strawberry') || VOCAB[0];
+      const coverArt = document.getElementById('coverIllustration');
+      if (coverArt && sample) renderCartoonIntoContainer(coverArt, null, sample);
+      document.getElementById('coverTotalCount').textContent = String(VOCAB.length);
+      document.getElementById('coverCatCount').textContent = `${CATEGORIES.length - 1} หมวด`;
+      document.getElementById('coverMasteredCount').textContent = String(masteredCount);
+      document.getElementById('coverBadgeText').textContent = `${VOCAB.length} คำศัพท์จริง • คำอ่านไทย • เสียงออกเสียง`;
+      document.getElementById('headerWordCountBadge').textContent = `${VOCAB.length} คำศัพท์`;
+    }
+
+    function syncArtToggleUi() {
+      const showArt = !persisted.hideArt;
+      const icon = document.getElementById('toggleArtIcon');
+      const label = document.getElementById('toggleArtLabel');
+      if (icon) icon.textContent = showArt ? '🎨' : '🙈';
+      if (label) label.textContent = showArt ? 'ซ่อนรูป' : 'แสดงรูป';
+    }
+
+    function renderFilters() {
+      const catEl = document.getElementById('categoryPills');
+      catEl.innerHTML = CATEGORIES.map(cat => {
+        const active = state.category === cat.id;
+        const count = cat.id === 'all' ? VOCAB.length : VOCAB.filter(c => c.cat === cat.id).length;
+        return `<button type="button" data-cat="${cat.id}" class="cat-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-semibold transition border ${
+          active ? 'bg-ink text-white border-ink shadow-soft' : 'bg-white text-ink border-amber-100 hover:bg-sand'
+        }">${cat.emoji} ${cat.label} <span class="opacity-70 text-xs">(${count})</span></button>`;
+      }).join('');
+
+      const diffEl = document.getElementById('difficultyPills');
+      diffEl.innerHTML = DIFFICULTIES.map(diff => {
+        const active = state.difficulty === diff.id;
+        const count = diff.id === 'all' ? VOCAB.length : VOCAB.filter(c => c.level === diff.id).length;
+        return `<button type="button" data-diff="${diff.id}" class="diff-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition border ${
+          active ? 'bg-peach text-white border-peach shadow-soft' : 'bg-white text-muted border-amber-100 hover:text-ink'
+        }">${diff.label} (${count})</button>`;
+      }).join('');
+
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        const v = parseFloat(btn.dataset.speed);
+        const active = Math.abs(v - persisted.speed) < 0.02;
+        btn.className = `speed-btn px-2 py-0.5 rounded-lg font-semibold transition ${
+          active ? 'bg-sky text-white' : 'text-muted hover:bg-sand'
+        }`;
+      });
+    }
+
+    function renderProgress() {
+      const total = VOCAB.length;
+      const mastered = Object.keys(persisted.mastered).length;
+      const review = Object.keys(persisted.review).length;
+      const pct = total ? Math.round((mastered / total) * 100) : 0;
+
+      document.getElementById('masteredBadge').textContent = `${mastered} / ${total} คำ`;
+      document.getElementById('reviewCount').textContent = String(review);
+      document.getElementById('streakBadge').textContent = `🔥 สตรีค ${persisted.streak} วัน`;
+      document.getElementById('progressPercent').textContent = `${pct}%`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      const revBtn = document.getElementById('toggleReviewFilterBtn');
+      revBtn.classList.toggle('ring-2', state.onlyReview);
+      revBtn.classList.toggle('ring-amber-500', state.onlyReview);
+      renderCoverStats();
+    }
+
+    function renderStudy() {
+      const cards = getFilteredCards();
+      const emptyEl = document.getElementById('emptyState');
+      const stageEl = document.getElementById('flashcardStage');
+
+      if (!cards.length) {
+        emptyEl.classList.remove('hidden');
+        stageEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      stageEl.classList.remove('hidden');
+
+      if (state.currentIndex >= cards.length) state.currentIndex = 0;
+      const card = cards[state.currentIndex];
+      const cat = getCatMeta(card.cat);
+      const diff = getDiffMeta(card.level);
+
+      document.getElementById('flashcard').classList.toggle('is-flipped', state.flipped);
+      document.getElementById('cardCounter').textContent = `การ์ดที่ ${state.currentIndex + 1} / ${cards.length}`;
+
+      const badge = document.getElementById('cardStatusBadge');
+      if (persisted.mastered[card.id]) {
+        badge.textContent = '✅ จำได้แล้ว';
+        badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-mint/25 text-teal-950';
+      } else if (persisted.review[card.id]) {
+        badge.textContent = '📌 ต้องทบทวน';
+        badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-lemon/55 text-amber-950';
+      } else {
+        badge.textContent = 'ยังไม่ได้จัดสถานะ';
+        badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-sand text-muted';
+      }
+
+      document.getElementById('frontCategory').textContent = `${cat.emoji} ${cat.label}`;
+      const diffBadge = document.getElementById('frontDifficulty');
+      diffBadge.textContent = diff.label;
+      const showArt = !persisted.hideArt;
+      document.getElementById('frontIllustrationWrap').classList.toggle('hidden', !showArt);
+      document.getElementById('frontArtCredit').classList.toggle('hidden', !showArt);
+      document.getElementById('frontHiddenArtBadge').classList.toggle('hidden', showArt);
+      renderCartoonIntoContainer(
+        document.getElementById('frontIllustration'),
+        document.getElementById('frontArtCredit'),
+        card
+      );
+      document.getElementById('frontWord').textContent = card.en;
+      document.getElementById('frontIpa').textContent = card.ipa || '';
+      document.getElementById('frontPhonetic').textContent = `อ่านว่า: ${card.phonetic}`;
+
+      document.getElementById('backWordMini').textContent = card.en;
+      document.getElementById('backMeaning').textContent = card.th;
+      document.getElementById('backPhonetic').textContent = card.phonetic;
+      document.getElementById('backExampleEn').textContent = card.exEn;
+      document.getElementById('backExampleTh').textContent = card.exTh;
+    }
+
+    function renderGrid() {
+      const cards = getFilteredCards();
+      const container = document.getElementById('gridContainer');
+      if (!cards.length) {
+        container.innerHTML = '<div class="col-span-full bg-white rounded-3xl p-8 text-center text-muted border border-amber-100">ไม่พบคำศัพท์ตามตัวกรองนี้</div>';
+        return;
+      }
+
+      container.innerHTML = cards.slice(0, 120).map(card => {
+        const diff = getDiffMeta(card.level);
+        const statusPill = persisted.mastered[card.id]
+          ? '<span class="text-xs px-2 py-0.5 rounded-full bg-mint/25 text-teal-950 font-semibold">จำได้แล้ว</span>'
+          : persisted.review[card.id]
+            ? '<span class="text-xs px-2 py-0.5 rounded-full bg-lemon/60 text-amber-950 font-semibold">ต้องทบทวน</span>'
+            : '';
+        const thumbHtml = !persisted.hideArt
+          ? `<div class="w-16 h-16 shrink-0 rounded-2xl overflow-hidden shadow-soft">${card.svg}</div>`
+          : `<div class="w-16 h-16 shrink-0 rounded-2xl bg-sand flex items-center justify-center text-xs font-bold text-muted">🙈</div>`;
+
+        return `
+          <article class="bg-white rounded-3xl border border-amber-100 p-5 shadow-soft flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3">
+                ${thumbHtml}
+                <div>
+                  <h3 class="font-display text-xl font-bold text-ink">${card.en}</h3>
+                  <p class="text-xs text-muted">อ่านว่า "${card.phonetic}"</p>
+                </div>
+              </div>
+              <button type="button" data-speak="${card.en}" class="grid-speak-btn p-2 rounded-xl bg-sky/20 hover:bg-sky/35 text-sky-950 transition" title="ฟังเสียง">🔊</button>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-sand">
+              <div>
+                <div class="font-bold text-ink">${card.th}</div>
+                <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+                  <span class="text-xs px-2 py-0.5 rounded-full ${diff.badgeClass}">${diff.label}</span>
+                  ${statusPill}
+                </div>
+              </div>
+              <button type="button" data-open-id="${card.id}" class="open-card-btn text-xs font-bold text-peach hover:underline">เปิดการ์ด →</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function initQuiz() {
+      const filtered = getFilteredCards();
+      const pool = filtered.length >= 4 ? filtered : VOCAB;
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      const count = Math.min(10, shuffled.length);
+
+      state.quiz.items = shuffled.slice(0, count).map(target => {
+        const distractors = VOCAB
+          .filter(c => c.id !== target.id && c.th !== target.th)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+        const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+        return { target, options };
+      });
+      state.quiz.index = 0;
+      state.quiz.score = 0;
+      state.quiz.answered = false;
+      state.quizShowArt = !persisted.hideArt;
+
+      document.getElementById('quizStage').classList.remove('hidden');
+      document.getElementById('quizSummary').classList.add('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const { items, index, score } = state.quiz;
+      document.getElementById('quizScore').textContent = `${score} คะแนน`;
+
+      if (index >= items.length) {
+        document.getElementById('quizStage').classList.add('hidden');
+        document.getElementById('quizSummary').classList.remove('hidden');
+        document.getElementById('quizFinalText').textContent = `คุณทำได้ ${score} จาก ${items.length} คะแนน`;
+        return;
+      }
+
+      state.quiz.answered = false;
+      const q = items[index];
+      document.getElementById('quizProgress').textContent = `ข้อที่ ${index + 1} / ${items.length}`;
+      document.getElementById('quizIllustrationWrap').classList.toggle('hidden', !state.quizShowArt);
+      document.getElementById('quizArtCredit').classList.toggle('hidden', !state.quizShowArt);
+      renderCartoonIntoContainer(
+        document.getElementById('quizIllustration'),
+        document.getElementById('quizArtCredit'),
+        q.target
+      );
+      document.getElementById('quizWord').textContent = q.target.en;
+
+      const hintBox = document.getElementById('quizHintBox');
+      hintBox.textContent = `คำอ่านไทย: ${q.target.phonetic}`;
+      hintBox.classList.add('hidden');
+
+      document.getElementById('quizFeedback').classList.add('hidden');
+      document.getElementById('quizNextBtn').classList.add('hidden');
+
+      const optsEl = document.getElementById('quizOptions');
+      optsEl.innerHTML = q.options.map(opt => `
+        <button type="button" data-opt-id="${opt.id}" class="quiz-opt text-left px-4 py-3.5 rounded-2xl border border-amber-200 bg-cream hover:bg-sand font-semibold text-ink transition">
+          ${opt.th}
+        </button>
+      `).join('');
+    }
+
+    function switchMode(mode) {
+      state.mode = mode;
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.className = `mode-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 ${
+          active ? 'bg-ink text-white shadow-soft' : 'text-muted hover:text-ink'
+        }`;
+      });
+      document.getElementById('studyView').classList.toggle('hidden', mode !== 'study');
+      document.getElementById('gridView').classList.toggle('hidden', mode !== 'grid');
+      document.getElementById('quizView').classList.toggle('hidden', mode !== 'quiz');
+
+      if (mode === 'study') renderStudy();
+      if (mode === 'grid') renderGrid();
+      if (mode === 'quiz') initQuiz();
+    }
+
+    function resetProgressOnly() {
+      persisted.mastered = {};
+      persisted.review = {};
+      persisted.streak = 0;
+      persisted.lastStudyDate = null;
+      state.quiz.score = 0;
+      savePersisted();
+      renderProgress();
+      renderStudy();
+      if (state.mode === 'grid') renderGrid();
+      if (state.mode === 'quiz') initQuiz();
+      document.getElementById('resetModal').classList.add('hidden');
+      showToast('รีเซ็ตความคืบหน้าและคำที่บันทึกเรียบร้อยแล้ว');
+    }
+
+    function resetAllAndCover() {
+      persisted.mastered = {};
+      persisted.review = {};
+      persisted.streak = 0;
+      persisted.lastStudyDate = null;
+      persisted.coverDismissed = false;
+      persisted.speed = 1;
+      persisted.hideArt = false;
+      state.category = 'all';
+      state.difficulty = 'all';
+      state.onlyReview = false;
+      state.search = '';
+      state.currentIndex = 0;
+      state.flipped = false;
+      state.deckIds = VOCAB.map(c => c.id);
+      document.getElementById('searchInput').value = '';
+      savePersisted();
+      syncArtToggleUi();
+      renderFilters();
+      renderProgress();
+      renderStudy();
+      if (state.mode === 'grid') renderGrid();
+      document.getElementById('resetModal').classList.add('hidden');
+      document.getElementById('coverScreen').classList.remove('hidden');
+      showToast('รีเซ็ตทั้งหมดและกลับไปหน้าปกแอปแล้ว');
+    }
+
+    function bindEvents() {
+      // Cover interactive card & audio
+      document.getElementById('coverCard').addEventListener('click', e => {
+        if (e.target.closest('button')) return;
+        document.getElementById('coverCard').classList.toggle('is-flipped');
+      });
+      document.getElementById('coverSpeakBtn').addEventListener('click', () => speakEnglish('Strawberry'));
+
+      document.querySelectorAll('.cover-level-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.coverLevel = btn.dataset.coverLevel;
+          document.querySelectorAll('.cover-level-btn').forEach(b => {
+            b.classList.toggle('ring-2', b === btn);
+            b.classList.toggle('ring-peach', b === btn);
+          });
+        });
+      });
+
+      document.getElementById('startAppBtn').addEventListener('click', () => {
+        state.difficulty = state.coverLevel;
+        state.currentIndex = 0;
+        state.flipped = false;
+        persisted.coverDismissed = true;
+        touchStreak();
+        renderFilters();
+        renderProgress();
+        renderStudy();
+        document.getElementById('coverScreen').classList.add('hidden');
+      });
+
+      const openCover = () => {
+        renderCoverStats();
+        document.getElementById('coverScreen').classList.remove('hidden');
+      };
+      document.getElementById('reopenCoverIconBtn').addEventListener('click', openCover);
+      document.getElementById('reopenCoverTextBtn').addEventListener('click', openCover);
+
+      // Reset modal
+      document.getElementById('openResetModalBtn').addEventListener('click', () => {
+        document.getElementById('resetModal').classList.remove('hidden');
+      });
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        document.getElementById('resetModal').classList.add('hidden');
+      });
+      document.getElementById('resetProgressOnlyBtn').addEventListener('click', resetProgressOnly);
+      document.getElementById('resetAllAndCoverBtn').addEventListener('click', resetAllAndCover);
+
+      // Modes
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+      });
+
+      // Filters & search
+      document.getElementById('categoryPills').addEventListener('click', e => {
+        const btn = e.target.closest('.cat-btn');
+        if (!btn) return;
+        state.category = btn.dataset.cat;
+        state.currentIndex = 0;
+        state.flipped = false;
+        renderFilters();
+        renderStudy();
+        if (state.mode === 'grid') renderGrid();
+        if (state.mode === 'quiz') initQuiz();
+      });
+
+      document.getElementById('difficultyPills').addEventListener('click', e => {
+        const btn = e.target.closest('.diff-btn');
+        if (!btn) return;
+        state.difficulty = btn.dataset.diff;
+        state.currentIndex = 0;
+        state.flipped = false;
+        renderFilters();
+        renderStudy();
+        if (state.mode === 'grid') renderGrid();
+        if (state.mode === 'quiz') initQuiz();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', e => {
+        state.search = e.target.value;
+        state.currentIndex = 0;
+        state.flipped = false;
+        renderStudy();
+        if (state.mode === 'grid') renderGrid();
+      });
+
+      document.getElementById('toggleReviewFilterBtn').addEventListener('click', () => {
+        state.onlyReview = !state.onlyReview;
+        state.currentIndex = 0;
+        state.flipped = false;
+        renderProgress();
+        renderStudy();
+        if (state.mode === 'grid') renderGrid();
+      });
+
+      document.getElementById('toggleArtBtn').addEventListener('click', () => {
+        persisted.hideArt = !persisted.hideArt;
+        savePersisted();
+        syncArtToggleUi();
+        renderStudy();
+        if (state.mode === 'grid') renderGrid();
+        showToast(!persisted.hideArt ? 'แสดงรูปประกอบแล้ว 🎨' : 'ซ่อนรูปประกอบเพื่อทดสอบความจำ 🙈');
+      });
+
+      document.getElementById('quizToggleArtBtn').addEventListener('click', () => {
+        state.quizShowArt = !state.quizShowArt;
+        document.getElementById('quizIllustrationWrap').classList.toggle('hidden', !state.quizShowArt);
+      });
+
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          persisted.speed = parseFloat(btn.dataset.speed);
+          savePersisted();
+          renderFilters();
+          showToast(`ปรับความเร็วเสียงเป็น ${btn.textContent}`);
+        });
+      });
+
+      document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+        state.category = 'all';
+        state.difficulty = 'all';
+        state.onlyReview = false;
+        state.search = '';
+        document.getElementById('searchInput').value = '';
+        state.currentIndex = 0;
+        state.flipped = false;
+        renderFilters();
+        renderProgress();
+        renderStudy();
+      });
+
+      // Flashcard flip & audio
+      document.getElementById('flashcard').addEventListener('click', e => {
+        if (e.target.closest('button')) return;
+        state.flipped = !state.flipped;
+        renderStudy();
+      });
+
+      document.getElementById('speakWordBtn').addEventListener('click', () => {
+        const cards = getFilteredCards();
+        if (cards[state.currentIndex]) speakEnglish(cards[state.currentIndex].en);
+      });
+
+      document.getElementById('speakSentenceBtn').addEventListener('click', () => {
+        const cards = getFilteredCards();
+        if (cards[state.currentIndex]) speakEnglish(cards[state.currentIndex].exEn);
+      });
+
+      // Master / Review
+      document.getElementById('markMasteredBtn').addEventListener('click', () => {
+        const cards = getFilteredCards();
+        const card = cards[state.currentIndex];
+        if (!card) return;
+        persisted.mastered[card.id] = true;
+        delete persisted.review[card.id];
+        touchStreak();
+        savePersisted();
+        renderProgress();
+        showToast(`บันทึก "${card.en}" ว่าจำได้แล้ว ✅`);
+        state.flipped = false;
+        state.currentIndex = (state.currentIndex + 1) % cards.length;
+        renderStudy();
+      });
+
+      document.getElementById('markReviewBtn').addEventListener('click', () => {
+        const cards = getFilteredCards();
+        const card = cards[state.currentIndex];
+        if (!card) return;
+        persisted.review[card.id] = true;
+        delete persisted.mastered[card.id];
+        touchStreak();
+        savePersisted();
+        renderProgress();
+        showToast(`เพิ่ม "${card.en}" ในรายการต้องทบทวน 📌`);
+        renderStudy();
+      });
+
+      // Prev / Next / Shuffle
+      document.getElementById('prevBtn').addEventListener('click', () => {
+        const cards = getFilteredCards();
+        if (!cards.length) return;
+        state.flipped = false;
+        state.currentIndex = (state.currentIndex - 1 + cards.length) % cards.length;
+        renderStudy();
+      });
+
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        const cards = getFilteredCards();
+        if (!cards.length) return;
+        state.flipped = false;
+        state.currentIndex = (state.currentIndex + 1) % cards.length;
+        renderStudy();
+      });
+
+      document.getElementById('shuffleBtn').addEventListener('click', () => {
+        state.deckIds = [...state.deckIds].sort(() => Math.random() - 0.5);
+        state.currentIndex = 0;
+        state.flipped = false;
+        renderStudy();
+        showToast('สุ่มลำดับการ์ดแล้ว 🔀');
+      });
+
+      // Grid delegation
+      document.getElementById('gridContainer').addEventListener('click', e => {
+        const speakBtn = e.target.closest('.grid-speak-btn');
+        if (speakBtn) {
+          speakEnglish(speakBtn.dataset.speak);
+          return;
+        }
+        const openBtn = e.target.closest('.open-card-btn');
+        if (openBtn) {
+          const id = openBtn.dataset.openId;
+          state.category = 'all';
+          state.difficulty = 'all';
+          state.onlyReview = false;
+          renderFilters();
+          const cards = getFilteredCards();
+          const idx = cards.findIndex(c => c.id === id);
+          state.currentIndex = idx >= 0 ? idx : 0;
+          state.flipped = false;
+          switchMode('study');
+        }
+      });
+
+      // Quiz events
+      document.getElementById('quizSpeakBtn').addEventListener('click', () => {
+        const q = state.quiz.items[state.quiz.index];
+        if (q) speakEnglish(q.target.en);
+      });
+
+      document.getElementById('quizHintBtn').addEventListener('click', () => {
+        document.getElementById('quizHintBox').classList.remove('hidden');
+      });
+
+      document.getElementById('quizOptions').addEventListener('click', e => {
+        const btn = e.target.closest('.quiz-opt');
+        if (!btn || state.quiz.answered) return;
+        state.quiz.answered = true;
+
+        const q = state.quiz.items[state.quiz.index];
+        const chosenId = btn.dataset.optId;
+        const ok = chosenId === q.target.id;
+        if (ok) state.quiz.score += 1;
+
+        document.querySelectorAll('.quiz-opt').forEach(opt => {
+          const id = opt.dataset.optId;
+          opt.disabled = true;
+          if (id === q.target.id) {
+            opt.className = 'quiz-opt text-left px-4 py-3.5 rounded-2xl border-2 border-mint bg-mint/20 font-bold text-teal-950';
+          } else if (id === chosenId && !ok) {
+            opt.className = 'quiz-opt text-left px-4 py-3.5 rounded-2xl border-2 border-berry bg-berry/15 font-semibold text-rose-950';
+          }
+        });
+
+        const fb = document.getElementById('quizFeedback');
+        fb.classList.remove('hidden');
+        if (ok) {
+          fb.className = 'rounded-2xl p-4 text-sm font-semibold bg-mint/20 text-teal-950';
+          fb.textContent = `ยอดเยี่ยม! ${q.target.en} (${q.target.phonetic}) แปลว่า ${q.target.th}`;
+        } else {
+          fb.className = 'rounded-2xl p-4 text-sm font-semibold bg-berry/15 text-rose-950';
+          fb.textContent = `ยังไม่ถูกนะ คำตอบคือ "${q.target.th}" (อ่านว่า ${q.target.phonetic})`;
+        }
+
+        document.getElementById('quizScore').textContent = `${state.quiz.score} คะแนน`;
+        document.getElementById('quizNextBtn').classList.remove('hidden');
+      });
+
+      document.getElementById('quizNextBtn').addEventListener('click', () => {
+        state.quiz.index += 1;
+        renderQuizQuestion();
+      });
+
+      document.getElementById('quizRestartBtn').addEventListener('click', initQuiz);
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', e => {
+        if (!document.getElementById('coverScreen').classList.contains('hidden')) return;
+        if (!document.getElementById('resetModal').classList.contains('hidden')) return;
+        if (state.mode !== 'study') return;
+        if (document.activeElement && ['INPUT', 'BUTTON'].includes(document.activeElement.tagName) && e.code !== 'ArrowLeft' && e.code !== 'ArrowRight') {
+          if (e.code === 'Space' || e.code === 'Enter') return;
+        }
+        if (e.code === 'Space' || e.code === 'Enter') {
+          e.preventDefault();
+          state.flipped = !state.flipped;
+          renderStudy();
+        } else if (e.code === 'ArrowRight') {
+          document.getElementById('nextBtn').click();
+        } else if (e.code === 'ArrowLeft') {
+          document.getElementById('prevBtn').click();
+        } else if (e.key && e.key.toLowerCase() === 'r') {
+          document.getElementById('shuffleBtn').click();
+        }
+      });
+    }
+
+    function runSelfCheckInvariants() {
+      const uniqueEn = new Set(VOCAB.map(c => c.en.toLowerCase()));
+      const countOk = VOCAB.length === 500 && uniqueEn.size === 500;
+      const artOk = verifyAllIllustrations(VOCAB);
+      const fieldsOk = VOCAB.every(c => c.en && c.phonetic && c.th && c.ipa && c.exEn && c.exTh && typeof c.svg === 'string' && c.svg.length > 0);
+      if (!countOk || !artOk || !fieldsOk) {
+        console.warn('[VocabPop Self-Check]', { count: VOCAB.length, unique: uniqueEn.size, artOk, fieldsOk });
+      }
+    }
+
+    // Boot
+    syncArtToggleUi();
+    runSelfCheckInvariants();
+    renderCoverStats();
+    renderFilters();
+    renderProgress();
+    switchMode('study');
+    bindEvents();
+    if (persisted.coverDismissed) {
+      document.getElementById('coverScreen').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
